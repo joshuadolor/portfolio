@@ -182,5 +182,20 @@
       "Tortoise SVN"
     ],
     "link": "https://www.caritashealthshield.com.ph/"
+  },
+  {
+    "from": "July 2015",
+    "to": "March 2016",
+    "role": "Software Engineering Intern",
+    "company": "ALC Holdings Corporation",
+    "summary": "Built MyBill, a payment app, working across the Android client and the web interface with JavaScript, HTML, CSS, and jQuery.",
+    "skills": [
+      "Javascript",
+      "Android",
+      "HTML",
+      "CSS",
+      "jQuery"
+    ],
+    "link": ""
   }
 ]
