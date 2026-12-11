@@ -7,11 +7,50 @@
 #   sudo certbot --nginx -d joshuadolor.com -d www.joshuadolor.com
 #
 # proxy_pass port must match PORTFOLIO_PORT in /opt/portfolio/.env (default 8080).
+#
+# Security headers live here (the TLS edge) so they are guaranteed to survive
+# proxying. Use `proxy_hide_header` to drop any duplicates the container adds.
 
+# Redirect plaintext to HTTPS once certbot has issued the certificate.
 server {
     listen 80;
     listen [::]:80;
     server_name joshuadolor.com www.joshuadolor.com;
+
+    # Allow ACME http-01 challenges for cert renewal.
+    location /.well-known/acme-challenge/ {
+        root /var/www/html;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name joshuadolor.com www.joshuadolor.com;
+
+    # certbot --nginx manages these lines after issuance.
+    ssl_certificate /etc/letsencrypt/live/joshuadolor.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/joshuadolor.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1d;
+
+    # ---- HTTP security headers -------------------------------------------
+    # Header inheritance: nginx drops parent add_header directives when a
+    # location defines its own cache add_header, so headers are also set in
+    # nginx.conf inside the container. These are the authoritative copies.
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
 
     location / {
         proxy_pass http://127.0.0.1:8080;
@@ -20,5 +59,12 @@ server {
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_hide_header Strict-Transport-Security;
+        proxy_hide_header X-Content-Type-Options;
+        proxy_hide_header Referrer-Policy;
+        proxy_hide_header Permissions-Policy;
+        proxy_hide_header Cross-Origin-Opener-Policy;
+        proxy_hide_header Content-Security-Policy;
     }
 }

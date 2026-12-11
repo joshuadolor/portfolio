@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { heroCopy } from "../../data/site";
-import { scrollToHash } from "../../providers/SmoothScrollProvider";
+import { scrollToHash } from "../../lib/scrollToHash";
 
 /**
  * Welcome → settle (Robin-inspired).
@@ -92,7 +92,7 @@ export default function Hero({
             <a
               href={ctaHref}
               download={ctaHref?.endsWith?.(".pdf")}
-              className="inline-flex min-h-11 cursor-pointer items-center px-5 py-2.5 rounded-pill bg-primary text-white text-sm font-semibold hover:bg-[#2563eb] transition-colors duration-200"
+              className="inline-flex min-h-11 cursor-pointer items-center px-5 py-2.5 rounded-pill bg-action text-white text-sm font-semibold hover:bg-action-strong focus-visible:bg-action-strong active:bg-action-strong transition-colors duration-200"
             >
               {ctaLabel}
             </a>

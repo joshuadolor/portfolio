@@ -3,6 +3,7 @@
 > Senior web engineer who ships with AI. Principal, DLR Web Solutions LLC.
 
 - Site: https://joshuadolor.com/
+- Company: DLR Web Solutions LLC — https://dlrwebsolutions.com/
 - Email: dev.joshuadolor@gmail.com
 - Phone: +34 673 452 825
 - GitHub: https://github.com/joshuadolor
@@ -15,10 +16,11 @@ He uses Cursor, Claude, and Claude Code daily while owning architecture, accessi
 
 ## Notable credentials
 
+- Google AI Essentials — 9 verified Credly badges (Google)
 - AI Automation with Claude (Advancing Women in Tech)
-- Introduction to AI (Google)
-- Maximize Productivity With AI Tools (Google)
 - Verified International Academic Qualifications (World Education Services)
+
+Badge wallet: https://www.credly.com/users/joshua-dolor/badges/credly
 
 ## Education
 

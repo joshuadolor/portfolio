@@ -1,4 +1,4 @@
-import { scrollToHash } from "../providers/SmoothScrollProvider";
+import { scrollToHash } from "../lib/scrollToHash";
 
 export default function SkipLink() {
   return (

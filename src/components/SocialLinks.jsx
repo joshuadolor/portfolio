@@ -31,17 +31,14 @@ export default function SocialLinks({ links = [] }) {
             typeof item.iconComponent === "function"
               ? item.iconComponent
               : iconByLabel[item.label];
-          const rel =
-            item.label === "GitHub" || item.label === "LinkedIn"
-              ? "noopener noreferrer me"
-              : "noopener noreferrer";
+          const isProfile = item.label === "GitHub" || item.label === "LinkedIn";
           return (
             <li key={item.label}>
               <a
                 className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md text-mute hover:text-paper transition-colors duration-200"
                 href={item.href}
                 target="_blank"
-                rel={rel}
+                rel={isProfile ? "me noopener noreferrer" : "noopener noreferrer"}
                 aria-label={`${item.label} (opens in a new tab)`}
               >
                 {Icon ? <Icon /> : item.svg ?? null}

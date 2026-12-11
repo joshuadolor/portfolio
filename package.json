@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --config vite.ssr.config.js && node scripts/prerender.mjs",
+    "preview": "vite preview",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "test:a11y": "node scripts/a11y-check.mjs",
+    "test:headers": "node scripts/check-headers.mjs",
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "images": "bash scripts/optimize-images.sh"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
@@ -26,10 +30,12 @@
     "@types/react-dom": "^18.2.17",
     "@vitejs/plugin-react": "^4.2.1",
     "autoprefixer": "^10.4.17",
+    "axe-core": "^4.14.1",
     "eslint": "^8.55.0",
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.5",
+    "playwright-core": "^1.65.2",
     "postcss": "^8.4.33",
     "tailwindcss": "^3.4.1",
     "vite": "^5.0.8"

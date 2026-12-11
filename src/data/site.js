@@ -5,6 +5,9 @@ export const dlrHeroNote =
 
 export const dlrFooterLine = "Principal · DLR Web Solutions LLC";
 
+/** Company site — the footer business line links here. */
+export const dlrHref = "https://dlrwebsolutions.com/";
+
 export const heroCopy = {
   status: "Open to opportunities",
   brand: "Joshua Dolor",

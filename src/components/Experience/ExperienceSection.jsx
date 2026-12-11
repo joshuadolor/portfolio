@@ -213,6 +213,11 @@ export default function ExperienceSection() {
                       )}
                       <span className="text-mute/70"> · {cert.issued}</span>
                     </p>
+                    {cert.summary ? (
+                      <p className="mt-1.5 text-sm text-mute/80 leading-relaxed">
+                        {cert.summary}
+                      </p>
+                    ) : null}
                     {cert.href ? (
                       <a
                         href={cert.href}
@@ -220,7 +225,7 @@ export default function ExperienceSection() {
                         rel="noopener noreferrer"
                         className="mt-1.5 inline-block text-sm text-primary hover:text-secondary transition-colors cursor-pointer"
                       >
-                        Credential
+                        {cert.linkLabel || "Credential"}
                         <span className="sr-only">
                           {" "}
                           for {cert.title} (opens in a new tab)

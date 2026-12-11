@@ -3,9 +3,9 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Billboard, Text } from "@react-three/drei";
 import * as THREE from "three";
 
-/** Space Grotesk — distinct from site display (Fraunces); built for small orbit type */
-const LETTER_FONT =
-  "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf";
+/** Space Grotesk — distinct from site display (Fraunces); built for small orbit type.
+ *  Served same-origin so the CSP and privacy story stay tight. */
+const LETTER_FONT = "/fonts/space-grotesk-var.ttf";
 
 const MODE = {
   hero: {

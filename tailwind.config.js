@@ -5,6 +5,8 @@ export default {
     extend: {
       colors: {
         primary: "#3b82f6",
+        action: "#2563eb",
+        "action-strong": "#1d4ed8",
         secondary: "#f5b942",
         dark: "#0a0a0a",
         surface: "#141414",

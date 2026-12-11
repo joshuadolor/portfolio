@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
-import { scrollToHash } from "../../providers/SmoothScrollProvider";
+import { scrollToHash } from "../../lib/scrollToHash";
 import { contactMethods } from "../../data/contact";
 import PeriodJ from "../Logo/PeriodJ";
 
@@ -107,7 +107,7 @@ export default function NavBar({
           href="#hero"
           className="text-2xl font-bold tracking-tighter text-paper no-underline cursor-pointer"
           onClick={(e) => onNavClick(e, "#hero")}
-          aria-label="Joshua Dolor — home"
+          aria-label="JD. — Joshua Dolor, home"
         >
           <PeriodJ />
         </a>

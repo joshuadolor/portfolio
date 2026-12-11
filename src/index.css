@@ -1,9 +1,15 @@
+@import "./styles/fonts.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  /* Accent for text/borders on dark surfaces (5.4:1 on #0a0a0a). */
   --primary: #3b82f6;
+  /* Filled-button action blue (5.17:1 with white text). */
+  --primary-strong: #2563eb;
+  --primary-strong-hover: #1d4ed8;
   --secondary: #f5b942;
   --dark: #0a0a0a;
   --surface: #141414;
@@ -125,9 +131,8 @@ button:focus-visible {
   font-optical-sizing: auto;
 }
 
-.bg-primary {
-  background-color: #3b82f6;
-}
+/* Filled-button tokens come from Tailwind theme:
+   bg-action (#2563eb) and hover:bg-action-strong (#1d4ed8). */
 .bg-secondary {
   background-color: #f5b942;
 }
@@ -167,7 +172,6 @@ button:focus-visible {
 .rounded-custom {
   border-radius: 999px;
 }
-
 .font-display {
   font-family: "Fraunces", Georgia, serif;
   font-weight: 500;

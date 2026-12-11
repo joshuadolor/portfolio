@@ -1,10 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const HeroCanvas = lazy(() => import("../Hero/HeroCanvas"));
 
 const SECTION_MODES = [
   { id: "hero", mode: "hero" },
@@ -40,27 +38,48 @@ function pickActiveMode() {
   return { mode: best.mode, chapter };
 }
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 /**
  * Fixed WebGL layer + scroll/section drivers (Robin: canvas always present).
+ *
+ * The Three.js bundle is fetched with a dynamic `import()` and only when the
+ * visitor has NOT asked for reduced motion. Reduced-motion visitors never
+ * request the chunk.
  */
 export default function PersistentScene() {
-  const [motionOk, setMotionOk] = useState(false);
+  const [Canvas, setCanvas] = useState(null);
+  const cancelledRef = useRef(false);
 
   useEffect(() => {
-    setMotionOk(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-
-  useEffect(() => {
-    if (!motionOk) {
-      window.__sceneScroll = 0;
-      window.__sceneMode = "hero";
-      window.__sceneChapter = 0;
-      return undefined;
-    }
-
+    cancelledRef.current = false;
     window.__sceneScroll = 0;
     window.__sceneMode = "hero";
     window.__sceneChapter = 0;
+
+    if (prefersReducedMotion()) return undefined;
+
+    // Defer the ~1 MB chunk until the browser is idle so it never competes
+    // with first paint or the privacy/consent work.
+    const load = () => {
+      import("../Hero/HeroCanvas")
+        .then((mod) => {
+          if (!cancelledRef.current) setCanvas(() => mod.default);
+        })
+        .catch(() => {
+          /* WebGL bundle failed — the static hero remains fully usable. */
+        });
+    };
+
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const idleId = hasIdle
+      ? window.requestIdleCallback(load, { timeout: 2000 })
+      : window.setTimeout(load, 200);
 
     const apply = () => {
       const { mode, chapter } = pickActiveMode();
@@ -88,20 +107,16 @@ export default function PersistentScene() {
     const t = window.setTimeout(refresh, 500);
 
     return () => {
+      cancelledRef.current = true;
+      if (hasIdle) window.cancelIdleCallback?.(idleId);
+      else window.clearTimeout(idleId);
       window.clearTimeout(t);
       window.removeEventListener("load", refresh);
       scrollSt.kill();
-      window.__sceneScroll = 0;
-      window.__sceneMode = "hero";
-      window.__sceneChapter = 0;
     };
-  }, [motionOk]);
+  }, []);
 
-  if (!motionOk) return null;
+  if (!Canvas) return null;
 
-  return (
-    <Suspense fallback={null}>
-      <HeroCanvas active />
-    </Suspense>
-  );
+  return <Canvas active />;
 }

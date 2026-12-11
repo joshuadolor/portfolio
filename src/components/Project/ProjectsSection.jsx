@@ -198,7 +198,7 @@ export default function ProjectsSection() {
       {/* Edge progress — Robin dots (only while in work) */}
       <nav
         aria-label="Project progress"
-        className={`fixed right-4 md:right-6 top-1/2 -translate-y-1/2 z-30 hidden sm:flex flex-col gap-2 transition-opacity duration-300 ${
+        className={`fixed right-2 md:right-4 top-1/2 -translate-y-1/2 z-30 hidden sm:flex flex-col gap-1 transition-opacity duration-300 ${
           dotsVisible ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >
@@ -209,12 +209,17 @@ export default function ProjectsSection() {
             onClick={() => scrollToChapter(i)}
             aria-label={`Go to ${project.title}`}
             aria-current={active === i ? "true" : undefined}
-            className={`w-1.5 rounded-pill transition-all duration-300 ${
-              active === i
-                ? "h-6 bg-paper"
-                : "h-1.5 bg-white/25 hover:bg-white/50"
-            }`}
-          />
+            className="group flex h-6 w-6 items-center justify-center rounded-full cursor-pointer focus-visible:outline-offset-0"
+          >
+            <span
+              aria-hidden="true"
+              className={`block rounded-pill transition-all duration-300 ${
+                active === i
+                  ? "h-4 w-1.5 bg-paper"
+                  : "h-1.5 w-1.5 bg-white/25 group-hover:bg-white/60"
+              }`}
+            />
+          </button>
         ))}
       </nav>
 
@@ -228,7 +233,6 @@ export default function ProjectsSection() {
               data-work-chapter
               data-index={idx}
               className="work-stage group relative flex min-h-[100svh] items-stretch no-underline text-inherit cursor-pointer overflow-hidden"
-              aria-label={`${project.title} — opens in a new tab`}
             >
               <div
                 data-work-veil

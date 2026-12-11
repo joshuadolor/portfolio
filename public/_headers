@@ -1,0 +1,26 @@
+# Security headers for joshuadolor.com (Netlify / Cloudflare Pages format).
+#
+# The production path from this repo is Docker -> nginx -> host nginx, where the
+# authoritative policy lives in nginx.conf and deploy/host-nginx.conf.example.
+# This file covers static hosts that read a `_headers` file at the site root.
+#
+# Keep the three copies in sync; `npm run test:headers` fails if they drift.
+#
+# CSP notes:
+#   - 'unsafe-inline' style-src: the pre-rendered HTML uses inline style attrs;
+#     Tailwind handles the rest.
+#   - 'unsafe-eval' script-src: required by the Three.js chunk for shader
+#     compilation.
+#   - blob:/worker-src: Three.js and troika workers.
+#   - font-src 'self': fonts are self-hosted (public/fonts).
+#   - googletagmanager/google-analytics only load after explicit consent, but
+#     the CSP must allow them up front so consent can take effect without a
+#     reload.
+
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
