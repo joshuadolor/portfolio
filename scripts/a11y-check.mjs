@@ -15,7 +15,8 @@
  *   9. Positioning shift (Accountable AI systems):
  *      - exact <title>, hero eyebrow/H1/subheadline/CTAs/credibility strip
  *      - 3-card offer matrix in the contact section
- *      - 4 focused featured-work chapters including Aperture and WhoIsHireable (in development)
+ *      - 6 focused featured-work chapters including Aperture (in development),
+ *        WhoIsHireable (live early access), Solar Loadout and Victor Vanguard International
  *      - footer closing + entity lines
  *      - JSON-LD Person jobTitle/knowsAbout/affiliation + ItemList
  *
@@ -275,23 +276,32 @@ async function run() {
     );
     const listItems = (list?.itemListElement || []).map((e) => e.item || {});
     const listNames = listItems.map((i) => i.name);
-    const aperture = listItems.find((i) => /Aperture/.test(i.name || ""));
+    const listItem = (re) => listItems.find((i) => re.test(i.name || ""));
+    const aperture = listItem(/^Aperture \(eKYC & OCR Pipeline\)$/);
+    const hireable = listItem(/^WhoIsHireable\.com \(Multi-tenant ATS\)$/);
+    const solar = listItem(/^Solar Loadout$/);
+    const vvi = listItem(/^Victor Vanguard International$/);
     check(
-      "JSON-LD ItemList matches 4 focused cases; in-development entries labelled",
-      listNames.length === 4 &&
-        ["Liberty Live Holdings investor relations", "QRestoo"].every((n) => listNames.includes(n)) &&
+      "JSON-LD ItemList matches 6 focused cases; in-development entry labelled",
+      listNames.length === 6 &&
+        !!listItem(/^Liberty Live Holdings investor relations$/) &&
+        !!listItem(/^QRestoo$/) &&
         !listNames.includes("Accessibility & Release Gates") &&
         !!aperture &&
         /in development/i.test(aperture.description || "") &&
-        (() => {
-          const hireable = listItems.find((i) => /WhoIsHireable\.com \(ATS Lite\)/.test(i.name || ""));
-          return (
-            !!hireable &&
-            /in development/i.test(hireable.description || "") &&
-            /whoishireable\.com/i.test(hireable.description || "") &&
-            !hireable.url
-          );
-        })(),
+        !aperture.url &&
+        !!hireable &&
+        hireable.url === "https://whoishireable.com" &&
+        /early access/i.test(hireable.description || "") &&
+        !/in development/i.test(hireable.description || "") &&
+        !/Laravel|Stripe|rules-first/i.test(hireable.description || "") &&
+        !!solar &&
+        solar.url === "https://solarloadout.com" &&
+        /3D/i.test(solar.description || "") &&
+        /cold-weather/i.test(solar.description || "") &&
+        !!vvi &&
+        vvi.url === "https://victorvanguardinternational.com" &&
+        /verified/i.test(vvi.description || ""),
       listNames.join(" | ")
     );
 
@@ -321,7 +331,7 @@ async function run() {
     );
     await page.mouse.move(0, 0);
 
-    // ---- 2b. Featured work (4 focused cases) -------------------------
+    // ---- 2b. Featured work (6 focused cases) -------------------------
     const chapters = await page.evaluate(() =>
       [...document.querySelectorAll("#projects [data-work-chapter]")].map((el) => ({
         index: el.getAttribute("data-index"),
@@ -331,29 +341,52 @@ async function run() {
       }))
     );
     const chapterTitles = chapters.map((c) => c.text.trim().split("\n")[0]);
+    const chapterText = chapters.map((c) => c.text || "");
     const orderOk =
-      chapters.length === 4 &&
-      /Liberty Live Holdings/.test(chapters[0]?.text || "") &&
-      /Aperture \(eKYC & OCR Pipeline\)/.test(chapters[1]?.text || "") &&
-      /WhoIsHireable\.com \(ATS Lite\)/.test(chapters[2]?.text || "") &&
-      /QRestoo/.test(chapters[3]?.text || "");
-    const hireableOk =
-      /In development/i.test(chapters[2]?.text || "") &&
-      /whoishireable\.com/i.test(chapters[2]?.text || "") &&
-      /rules-first match scoring/i.test(chapters[2]?.text || "") &&
-      !/ATS Platform/i.test(chapters[2]?.text || "") &&
-      !chapters[2]?.href;
+      chapters.length === 6 &&
+      /Liberty Live Holdings/.test(chapterText[0]) &&
+      /Aperture \(eKYC & OCR Pipeline\)/.test(chapterText[1]) &&
+      /WhoIsHireable\.com \(Multi-tenant ATS\)/.test(chapterText[2]) &&
+      /Solar Loadout/.test(chapterText[3]) &&
+      /Victor Vanguard International/.test(chapterText[4]) &&
+      /QRestoo/.test(chapterText[5]);
     const apertureOk =
-      /In development/i.test(chapters[1]?.text || "") &&
+      /In development/i.test(chapterText[1]) &&
       !chapters[1]?.href &&
-      /not a standalone government-ID validity/i.test(chapters[1]?.text || "");
+      /not a standalone government-ID validity/i.test(chapterText[1] || "");
+    const hireableOk =
+      /Live · Early access/i.test(chapterText[2] || "") &&
+      /multi-tenant applicant tracking/i.test(chapterText[2] || "") &&
+      /DOLE 201/i.test(chapterText[2] || "") &&
+      /Bun · Hono · React · PostgreSQL · Zod/.test(chapterText[2] || "") &&
+      !/rules-first match scoring/i.test(chapterText[2] || "") &&
+      !/Stripe/i.test(chapterText[2] || "") &&
+      !/ATS Lite/i.test(chapterText[2] || "") &&
+      !/Laravel/i.test(chapterText[2] || "") &&
+      chapters[2]?.href === "https://whoishireable.com" &&
+      chapters[2]?.target === "_blank";
+    const solarOk =
+      /Live/i.test(chapterText[3] || "") &&
+      /React Three Fiber/i.test(chapterText[3] || "") &&
+      /cold-weather Voc/i.test(chapterText[3] || "") &&
+      chapters[3]?.href === "https://solarloadout.com" &&
+      chapters[3]?.target === "_blank";
+    const vviOk =
+      /Live/i.test(chapterText[4] || "") &&
+      /verified on-site/i.test(chapterText[4] || "") &&
+      /order requests/i.test(chapterText[4] || "") &&
+      !/Laravel/i.test(chapterText[4] || "") &&
+      chapters[4]?.href === "https://victorvanguardinternational.com" &&
+      chapters[4]?.target === "_blank";
     const externalOk =
-      chapters[0]?.target === "_blank" &&
-      /Open project/i.test(chapters[0]?.text || "") &&
-      chapters[3]?.target === "_blank" &&
-      /Open project/i.test(chapters[3]?.text || "");
+      [0, 2, 3, 4, 5].every(
+        (i) =>
+          chapters[i]?.target === "_blank" &&
+          /Open project/i.test(chapterText[i] || "") &&
+          !!chapters[i]?.href
+      );
     check(
-      "Featured work: 4 focused cases in order",
+      "Featured work: 6 focused cases in order",
       orderOk,
       chapterTitles.join(" | ")
     );
@@ -363,11 +396,44 @@ async function run() {
       chapters[1]?.href ? `href=${chapters[1].href}` : "no href"
     );
     check(
-      "WhoIsHireable.com labelled in development, no external link",
+      "WhoIsHireable.com live early access, Aperture tenant, verified stack",
       hireableOk,
-      chapters[2]?.href ? `href=${chapters[2].href}` : "no href"
+      chapters[2]?.href || "no href"
+    );
+    check(
+      "Solar Loadout live, verified 3D configurator copy",
+      solarOk,
+      chapters[3]?.href || "no href"
+    );
+    check(
+      "Victor Vanguard International live, verified marketplace copy",
+      vviOk,
+      chapters[4]?.href || "no href"
     );
     check("External project chapters open in a new tab", externalOk, "");
+
+    // Long unbroken titles (e.g. a domain) must not spill out of the copy column.
+    const titleOverflow = async (width) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(150);
+      return page.evaluate(() =>
+        [...document.querySelectorAll("#projects [data-work-title]")]
+          .map((h3) => ({
+            title: h3.innerText.replace(/\s+/g, " ").trim().slice(0, 40),
+            clientWidth: h3.clientWidth,
+            scrollWidth: h3.scrollWidth,
+          }))
+          .filter((t) => t.scrollWidth > t.clientWidth + 1)
+      );
+    };
+    const desktopOverflow = await titleOverflow(1440);
+    const mobileOverflow = await titleOverflow(390);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    check(
+      "Chapter titles fit their column at 1440 px and 390 px",
+      desktopOverflow.length === 0 && mobileOverflow.length === 0,
+      [...desktopOverflow, ...mobileOverflow].map((t) => `${t.title} (${t.scrollWidth}>${t.clientWidth})`).join("; ")
+    );
 
     // ---- 3. Right-rail dot hitboxes ---------------------------------
     await page.evaluate(() => {
@@ -381,7 +447,7 @@ async function run() {
       })
     );
     const minTarget = dotBoxes.every((b) => b.w >= 24 && b.h >= 24);
-    check("Right-rail dots >= 24x24 px", dotBoxes.length === 4 && minTarget, `${dotBoxes.length} dots: ${dotBoxes.map((b) => `${Math.round(b.w)}x${Math.round(b.h)}`).join(", ")}`);
+    check("Right-rail dots >= 24x24 px", dotBoxes.length === 6 && minTarget, `${dotBoxes.length} dots: ${dotBoxes.map((b) => `${Math.round(b.w)}x${Math.round(b.h)}`).join(", ")}`);
     let overlaps = 0;
     for (let i = 0; i < dotBoxes.length; i += 1) {
       for (let j = i + 1; j < dotBoxes.length; j += 1) {
@@ -467,7 +533,12 @@ async function run() {
       "QRestoo",
       "TopBuild",
       "Aperture (eKYC & OCR Pipeline)",
-      "WhoIsHireable.com (ATS Lite)",
+      "WhoIsHireable.com (Multi-tenant ATS)",
+      "Solar Loadout",
+      "Victor Vanguard International",
+      "Live · Early access",
+      "React Three Fiber",
+      "DOLE 201",
       "Userway",
       "HURIDOCS",
       "Accenture",

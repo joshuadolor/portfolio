@@ -231,6 +231,15 @@ export default function ProjectsSection() {
 
       <ul className="list-none p-0 m-0">
         {featured.map((project, idx) => {
+          // Long unbroken names (e.g. a domain) would spill out of the copy
+          // column at the default display size, so step the clamp down.
+          const longestWord = project.title
+            .split(/\s+/)
+            .reduce((max, word) => Math.max(max, word.length), 0);
+          const titleSize =
+            longestWord > 14
+              ? "text-[clamp(2rem,4vw,3.5rem)]"
+              : "text-[clamp(2.5rem,6.5vw,5.25rem)]";
           const isExternal = Boolean(project.external);
           const isInternal = Boolean(project.internal);
           const isLinked = isExternal || isInternal;
@@ -284,7 +293,7 @@ export default function ProjectsSection() {
                     </span>
                     <h3
                       data-work-title
-                      className={`mt-4 font-display text-[clamp(2.5rem,6.5vw,5.25rem)] leading-[0.95] tracking-tight text-paper transition-colors duration-300 ${
+                      className={`mt-4 font-display ${titleSize} leading-[0.95] tracking-tight text-paper transition-colors duration-300 ${
                         isLinked ? "group-hover:text-primary" : ""
                       }`}
                     >

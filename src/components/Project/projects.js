@@ -10,6 +10,9 @@ import imgLyft from '../../assets/lyft.webp'
 import imgQrestoo from '../../assets/qrestoo.webp'
 import imgMamaFina from '../../assets/mamafinas.webp'
 import imgTravelLeisure from '../../assets/travelandleisure.webp'
+import imgWhoIsHireable from '../../assets/whoishireable.webp'
+import imgSolar from '../../assets/solarloadout.webp'
+import imgVvi from '../../assets/victorvanguardinternational.webp'
 
 
 export default [
@@ -33,13 +36,40 @@ export default [
     ctaLabel: 'In development'
   },
   {
-    title: 'WhoIsHireable.com (ATS Lite)',
+    title: 'WhoIsHireable.com (Multi-tenant ATS)',
     summary:
-      'In development — multi-tenant hiring app with per-company subdomains, a 7-day trial and Stripe Cashier billing, public job boards, candidate applications with rules-first match scoring (optional LLM blend), resume parsing with a user-verification step, and gamified public resumes. Laravel, Inertia + Vue.',
-    skills: ['Laravel', 'Inertia', 'Vue', 'SQLite', 'Tailwind', 'Stripe', 'Playwright'],
+      'Multi-tenant applicant tracking for Philippine hiring teams: tenant subdomains, role-specific apply questions and pipelines, Google sign-in, interviews and assessments, and offer letters with e-signature or print-and-upload. Hired opens a DOLE 201 onboarding checklist and hire CSV handoff.',
+    skills: ['Bun', 'Hono', 'React', 'PostgreSQL', 'Zod'],
+    link: 'https://whoishireable.com',
+    image: imgWhoIsHireable,
     featured: true,
-    status: 'In development',
-    ctaLabel: 'In development'
+    external: true,
+    status: 'Live · Early access',
+    ctaLabel: 'Open project'
+  },
+  {
+    title: 'Solar Loadout',
+    summary:
+      '3D solar and power-station configurator built with React Three Fiber: mix panels, batteries, inverters and mounts across five placements, with deterministic cold-weather Voc and current limits that block unsafe builds and route checkout to uncloaked affiliate offers.',
+    skills: ['React Three Fiber', 'Drei', 'Zustand', 'Hono', 'PostgreSQL'],
+    link: 'https://solarloadout.com',
+    image: imgSolar,
+    featured: true,
+    external: true,
+    status: 'Live',
+    ctaLabel: 'Open project'
+  },
+  {
+    title: 'Victor Vanguard International',
+    summary:
+      'Wholesale marketplace for Philippine businesses buying from Chinese vendors verified on-site by VVI — curated product catalogue, vendor storefronts with bulk CSV import, and order requests where VVI confirms stock, freight and pricing before shipment.',
+    skills: ['React', 'Vite', 'Tailwind CSS', 'Zod'],
+    link: 'https://victorvanguardinternational.com',
+    image: imgVvi,
+    featured: true,
+    external: true,
+    status: 'Live',
+    ctaLabel: 'Open project'
   },
   {
     title: 'QRestoo',

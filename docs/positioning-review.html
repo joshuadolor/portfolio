@@ -1253,17 +1253,18 @@
         <p class="section-label">05 · Featured work</p>
         <h2 id="work-heading">Case studies &amp; status labels</h2>
         <p>
-          <code>ProjectsSection</code> currently renders the first six non-outdated entries in
-          <code>projects.js</code> as full-viewport external-link chapters (“Open project”, new tab).
-          One new entry (Aperture) has no external link and needs a non-link treatment, so the chapter
-          wrapper becomes conditional: external link → new-tab CTA; no link → status label.
+          <code>ProjectsSection</code> renders entries flagged <code>featured</code> in
+          <code>projects.js</code> as full-viewport chapters. Linked entries are external-link
+          chapters (“Open project”, new tab); Aperture has no external link and uses the non-link
+          status treatment (status label instead of a CTA). Chapter tints cycle across all six
+          chapters.
         </p>
 
         <div class="work-grid">
           <article class="work-card">
             <div class="work-card-top">
-              <span class="work-index">01 / 04</span>
-              <span class="tag tag--locked">Kept</span>
+              <span class="work-index">01 / 06</span>
+              <span class="tag tag--locked">Live</span>
             </div>
             <h3>Liberty Live Holdings</h3>
             <p>
@@ -1275,7 +1276,7 @@
           </article>
           <article class="work-card">
             <div class="work-card-top">
-              <span class="work-index">02 / 04</span>
+              <span class="work-index">02 / 06</span>
               <span class="tag tag--warn">In development</span>
             </div>
             <h3>Aperture (eKYC &amp; OCR Pipeline)</h3>
@@ -1290,23 +1291,53 @@
           </article>
           <article class="work-card">
             <div class="work-card-top">
-              <span class="work-index">03 / 04</span>
-              <span class="tag tag--warn">In development</span>
+              <span class="work-index">03 / 06</span>
+              <span class="tag tag--locked">Live · Early access</span>
             </div>
-            <h3>WhoIsHireable.com (ATS Lite)</h3>
+            <h3>WhoIsHireable.com (Multi-tenant ATS)</h3>
             <p>
-              In-development multi-tenant hiring app: per-company subdomains, 7-day trial and
-              Stripe Cashier billing, public job boards, candidate applications with rules-first
-              match scoring (optional LLM blend), resume parsing with a user-verification step,
-              and gamified public resumes. Laravel, Inertia + Vue (Laravel 13, Cashier 16
-              installed). No public URL yet, no client claims or metrics.
+              Multi-tenant applicant tracking for Philippine hiring teams: tenant subdomains,
+              role-specific apply questions and pipelines, Google sign-in, interviews and
+              assessments, and offer letters with e-signature or print-and-upload. Hired opens a
+              DOLE 201 onboarding checklist and hire CSV handoff. Verified from the
+              <code>dev</code> repo (Bun/Hono/React/PostgreSQL/Zod); billing plans are limits only.
             </p>
-            <p class="skills">Laravel · Inertia · Vue · SQLite · Tailwind · Stripe · Playwright</p>
-            <p class="work-cta">In development — no external link</p>
+            <p class="skills">Bun · Hono · React · PostgreSQL · Zod</p>
+            <p class="work-cta">Live ↗ https://whoishireable.com (early access, new tab)</p>
           </article>
           <article class="work-card">
             <div class="work-card-top">
-              <span class="work-index">04 / 04</span>
+              <span class="work-index">04 / 06</span>
+              <span class="tag tag--locked">Live</span>
+            </div>
+            <h3>Solar Loadout</h3>
+            <p>
+              3D solar and power-station configurator built with React Three Fiber: mix panels,
+              batteries, inverters and mounts across five placements, with deterministic
+              cold-weather Voc and current limits that block unsafe builds and route checkout to
+              uncloaked affiliate offers. No static prices shown; exact Amazon disclosure.
+            </p>
+            <p class="skills">React Three Fiber · Drei · Zustand · Hono · PostgreSQL</p>
+            <p class="work-cta">Live ↗ https://solarloadout.com (new tab)</p>
+          </article>
+          <article class="work-card">
+            <div class="work-card-top">
+              <span class="work-index">05 / 06</span>
+              <span class="tag tag--locked">Live</span>
+            </div>
+            <h3>Victor Vanguard International</h3>
+            <p>
+              Wholesale marketplace for Philippine businesses buying from Chinese vendors verified
+              on-site by VVI — curated product catalogue, vendor storefronts with bulk CSV import,
+              and order requests where VVI confirms stock, freight and pricing before shipment.
+              No online payment; frontend stack verified, backend stack not claimed.
+            </p>
+            <p class="skills">React · Vite · Tailwind CSS · Zod</p>
+            <p class="work-cta">Live ↗ https://victorvanguardinternational.com (new tab)</p>
+          </article>
+          <article class="work-card">
+            <div class="work-card-top">
+              <span class="work-index">06 / 06</span>
               <span class="tag tag--locked">Kept</span>
             </div>
             <h3>QRestoo</h3>
@@ -1321,12 +1352,16 @@
 
         <div class="callout" role="note">
           <div>
-            <strong>Order and count.</strong> Proposed order: Liberty Live Holdings → Aperture → WhoIsHireable → QRestoo
-            (regulation → AI guardrails → ATS platform → product). This reduces featured chapters
-            from 6 to 4, so the right-rail dot test changes from “6 dots” to “4 dots”. TopBuild and Travel + Leisure remain in the Experience rail
-            via the Equisolve entry (which names TopBuild, Travel + Leisure and Liberty Live Holdings), and
-            can stay in <code>projects.js</code> as non-featured entries, with matching ItemList
-            updates in <code>index.html</code>.
+            <strong>Order and count.</strong> Applied order: Liberty Live Holdings → Aperture →
+            WhoIsHireable.com (early access) → Solar Loadout → Victor Vanguard International →
+            QRestoo (regulation → AI guardrails → ATS platform → configurator → marketplace →
+            product). Featured chapters are 6 (with 6 right-rail dots); TopBuild and Travel + Leisure
+            stay in the Experience rail via the Equisolve entry (which names TopBuild, Travel +
+            Leisure and Liberty Live Holdings) and remain in <code>projects.js</code> as
+            non-featured entries, with matching ItemList updates in <code>index.html</code>.
+            WhoIsHireable was earlier delivered as “In development (ATS Lite)” with Laravel/Stripe
+            copy from stale local repos; that was corrected to the live app and the <code>dev</code>
+            repo facts.
           </div>
         </div>
       </section>
@@ -1402,8 +1437,9 @@
                 <td>ItemList</td>
                 <td>Six IR/project entries led by TopBuild, QRestoo</td>
                 <td>
-                  Featured entries match the 4 proposed chapters (Aperture and WhoIsHireable
-                  explicitly described as in development)
+                  Featured entries match the 6 chapters (Aperture explicitly described as in
+                  development; WhoIsHireable as live early access; Solar Loadout and Victor
+                  Vanguard International live)
                 </td>
               </tr>
             </tbody>
@@ -1487,8 +1523,8 @@
               <tr>
                 <td><code>src/components/Project/projects.js</code></td>
                 <td>
-                  Reorder/feature Liberty Live Holdings, QRestoo, and new entries Aperture (eKYC &amp;
-                  OCR Pipeline) and WhoIsHireable.com (ATS Lite), both in development with no link;
+                  Feature Liberty Live Holdings, Aperture (eKYC &amp; OCR Pipeline), WhoIsHireable.com
+                  (Multi-tenant ATS), Solar Loadout, Victor Vanguard International and QRestoo;
                   add optional <code>status</code>, <code>ctaLabel</code>, <code>featured</code>
                   fields. Keep non-featured IR projects in data.
                 </td>
@@ -1501,7 +1537,7 @@
                   scroll), or non-link <code>article</code>/<code>div</code> with status label.
                   Conditional CTA text (“Open project”, “In development”) and
                   conditional thumbnail slot. Update featured filter/slice to explicit
-                  <code>featured</code> flag (4 items) and adjust chapter tint cycling accordingly.
+                  <code>featured</code> flag (6 items) and adjust chapter tint cycling accordingly.
                 </td>
                 <td><span class="tag">Component / structure</span></td>
               </tr>
@@ -1581,7 +1617,7 @@
             <strong>Red:</strong> add assertions to <code>scripts/a11y-check.mjs</code> for the
             exact <code>&lt;title&gt;</code>, hero eyebrow/H1/subheadline/CTA labels and credibility
             strip, the three offer card titles/audiences/scopes, footer closing and entity lines,
-            JSON-LD Person jobTitle/knowsAbout/affiliation, and featured Aperture + WhoIsHireable static copy.
+            JSON-LD Person jobTitle/knowsAbout/affiliation, ItemList, and featured chapter copy.
             Update the hero CTA contrast target and dot count.
             Run <code>npm run test:a11y</code> against the current build — expect failures.
           </li>
@@ -1630,12 +1666,13 @@
           <div class="decision">
             <span class="num">2</span>
             <div>
-              <h3>Featured work count: 4 focused cases vs 6</h3>
+              <h3>Featured work count: 6 focused cases</h3>
               <p>
-                Proposed: Liberty Live Holdings → Aperture → WhoIsHireable → QRestoo (4 chapters,
-                4 dots; TopBuild and Travel + Leisure stay in Experience and data).
-              </p>
-              <p class="rec">Recommended: 4 focused cases, with dot-count assertion updated.</p>
+                Applied: Liberty Live Holdings → Aperture → WhoIsHireable.com → Solar Loadout →
+                Victor Vanguard International → QRestoo (6 chapters, 6 dots; TopBuild and Travel +
+                Leisure stay in Experience and data). WhoIsHireable is live early access with its
+                verified repo stack; Solar Loadout and Victor Vanguard International were added
+                after live-site and repo verification.</p>
             </div>
           </div>
           <div class="decision">
@@ -1678,13 +1715,16 @@
           <div class="decision">
             <span class="num">6</span>
             <div>
-              <h3>Aperture &amp; WhoIsHireable — both not shipped</h3>
+              <h3>Aperture is in development; WhoIsHireable is live</h3>
               <p>
-                Neither has a public URL. Both appear as featured chapters with an explicit
-                “In development” badge, no external link, and copy scoped to what the code does
-                (no client claims, volumes, accuracy metrics, or user counts).
+                Aperture appears as chapter 02 with an explicit “In development” badge, no external
+                link, and copy scoped to what the code does (no client claims, volumes, or accuracy
+                metrics). WhoIsHireable.com is live at https://whoishireable.com (workspaces opened
+                by invitation, early access) with the stale Laravel/Inertia/Stripe description
+                replaced by verified <code>dev</code> repo facts (Bun, Hono, React 19, PostgreSQL,
+                Zod; billing plans are limits only).
               </p>
-              <p class="rec">Applied: WhoIsHireable.com (ATS Lite) added as chapter 03 alongside Aperture (02).</p>
+              <p class="rec">Applied: Aperture remains chapter 02 (in development); WhoIsHireable.com (Multi-tenant ATS) as chapter 03 with live link and “Live · Early access” status.</p>
             </div>
           </div>
         </div>
