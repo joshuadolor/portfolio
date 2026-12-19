@@ -1262,7 +1262,7 @@
         <div class="work-grid">
           <article class="work-card">
             <div class="work-card-top">
-              <span class="work-index">01 / 03</span>
+              <span class="work-index">01 / 04</span>
               <span class="tag tag--locked">Kept</span>
             </div>
             <h3>Liberty Live Holdings</h3>
@@ -1275,7 +1275,7 @@
           </article>
           <article class="work-card">
             <div class="work-card-top">
-              <span class="work-index">02 / 03</span>
+              <span class="work-index">02 / 04</span>
               <span class="tag tag--warn">In development</span>
             </div>
             <h3>Aperture (eKYC &amp; OCR Pipeline)</h3>
@@ -1290,7 +1290,22 @@
           </article>
           <article class="work-card">
             <div class="work-card-top">
-              <span class="work-index">03 / 03</span>
+              <span class="work-index">03 / 04</span>
+              <span class="tag tag--warn">In development</span>
+            </div>
+            <h3>WhoIsHireable (ATS Platform)</h3>
+            <p>
+              In-development multi-tenant applicant tracking system for small teams: subdomain
+              company workspaces, job postings with public apply pages, candidate applications,
+              and a 7-day trial with Stripe billing. Built on Laravel with Inertia + Vue. No
+              external link, no client claims or metrics.
+            </p>
+            <p class="skills">Laravel · Vue · Inertia · Tailwind · SQLite · Stripe · Playwright</p>
+            <p class="work-cta">In development — no external link</p>
+          </article>
+          <article class="work-card">
+            <div class="work-card-top">
+              <span class="work-index">04 / 04</span>
               <span class="tag tag--locked">Kept</span>
             </div>
             <h3>QRestoo</h3>
@@ -1305,9 +1320,9 @@
 
         <div class="callout" role="note">
           <div>
-            <strong>Order and count.</strong> Proposed order: Liberty Live Holdings → Aperture → QRestoo (regulation → AI
-            guardrails → product). This reduces featured chapters from 6 to 3, so the right-rail
-            dot test changes from “6 dots” to “3 dots”. TopBuild and Travel + Leisure remain in the Experience rail
+            <strong>Order and count.</strong> Proposed order: Liberty Live Holdings → Aperture → WhoIsHireable → QRestoo
+            (regulation → AI guardrails → ATS platform → product). This reduces featured chapters
+            from 6 to 4, so the right-rail dot test changes from “6 dots” to “4 dots”. TopBuild and Travel + Leisure remain in the Experience rail
             via the Equisolve entry (which names TopBuild, Travel + Leisure and Liberty Live Holdings), and
             can stay in <code>projects.js</code> as non-featured entries, with matching ItemList
             updates in <code>index.html</code>.
@@ -1386,8 +1401,8 @@
                 <td>ItemList</td>
                 <td>Six IR/project entries led by TopBuild, QRestoo</td>
                 <td>
-                  Featured entries match the 3 proposed chapters (Aperture explicitly described as
-                  in development)
+                  Featured entries match the 4 proposed chapters (Aperture and WhoIsHireable
+                  explicitly described as in development)
                 </td>
               </tr>
             </tbody>
@@ -1471,9 +1486,10 @@
               <tr>
                 <td><code>src/components/Project/projects.js</code></td>
                 <td>
-                  Reorder/feature Liberty Live Holdings, QRestoo, and new entry Aperture (eKYC &amp; OCR
-                  Pipeline, in development, no link); add optional <code>status</code>,
-                  <code>ctaLabel</code>, <code>featured</code> fields. Keep non-featured IR projects in data.
+                  Reorder/feature Liberty Live Holdings, QRestoo, and new entries Aperture (eKYC &amp;
+                  OCR Pipeline) and WhoIsHireable (ATS Platform), both in development with no link;
+                  add optional <code>status</code>, <code>ctaLabel</code>, <code>featured</code>
+                  fields. Keep non-featured IR projects in data.
                 </td>
                 <td><span class="tag">Data</span></td>
               </tr>
@@ -1484,7 +1500,7 @@
                   scroll), or non-link <code>article</code>/<code>div</code> with status label.
                   Conditional CTA text (“Open project”, “In development”) and
                   conditional thumbnail slot. Update featured filter/slice to explicit
-                  <code>featured</code> flag (3 items) and adjust chapter tint cycling accordingly.
+                  <code>featured</code> flag (4 items) and adjust chapter tint cycling accordingly.
                 </td>
                 <td><span class="tag">Component / structure</span></td>
               </tr>
@@ -1564,7 +1580,7 @@
             <strong>Red:</strong> add assertions to <code>scripts/a11y-check.mjs</code> for the
             exact <code>&lt;title&gt;</code>, hero eyebrow/H1/subheadline/CTA labels and credibility
             strip, the three offer card titles/audiences/scopes, footer closing and entity lines,
-            JSON-LD Person jobTitle/knowsAbout/affiliation, and featured Aperture static copy.
+            JSON-LD Person jobTitle/knowsAbout/affiliation, and featured Aperture + WhoIsHireable static copy.
             Update the hero CTA contrast target and dot count.
             Run <code>npm run test:a11y</code> against the current build — expect failures.
           </li>
@@ -1613,12 +1629,12 @@
           <div class="decision">
             <span class="num">2</span>
             <div>
-              <h3>Featured work count: 3 focused cases vs 6</h3>
+              <h3>Featured work count: 4 focused cases vs 6</h3>
               <p>
-                Proposed: Liberty Live Holdings → Aperture → QRestoo (3 chapters, 3 dots; Travel + Leisure /
-                Liberty Live stay in Experience and data).
+                Proposed: Liberty Live Holdings → Aperture → WhoIsHireable → QRestoo (4 chapters,
+                4 dots; TopBuild and Travel + Leisure stay in Experience and data).
               </p>
-              <p class="rec">Recommended: 3 focused cases, with dot-count assertion updated.</p>
+              <p class="rec">Recommended: 4 focused cases, with dot-count assertion updated.</p>
             </div>
           </div>
           <div class="decision">
@@ -1656,6 +1672,18 @@
                 visual asset task if needed.
               </p>
               <p class="rec">Recommended: update metadata now; flag PNG for follow-up.</p>
+            </div>
+          </div>
+          <div class="decision">
+            <span class="num">6</span>
+            <div>
+              <h3>Aperture &amp; WhoIsHireable — both not shipped</h3>
+              <p>
+                Neither has a public URL. Both appear as featured chapters with an explicit
+                “In development” badge, no external link, and copy scoped to what the code does
+                (no client claims, volumes, accuracy metrics, or user counts).
+              </p>
+              <p class="rec">Applied: WhoIsHireable (ATS Platform) added as chapter 03 alongside Aperture (02).</p>
             </div>
           </div>
         </div>

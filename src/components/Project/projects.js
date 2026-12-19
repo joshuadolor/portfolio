@@ -33,6 +33,15 @@ export default [
     ctaLabel: 'In development'
   },
   {
+    title: 'WhoIsHireable (ATS Platform)',
+    summary:
+      'In development — multi-tenant applicant tracking system for small teams: subdomain company workspaces, job postings with public apply pages, candidate applications, and a 7-day trial with Stripe billing. Built on Laravel with Inertia + Vue.',
+    skills: ['Laravel', 'Vue', 'Inertia', 'Tailwind', 'SQLite', 'Stripe', 'Playwright'],
+    featured: true,
+    status: 'In development',
+    ctaLabel: 'In development'
+  },
+  {
     title: 'QRestoo',
     summary:
       'Business catalog, QR codes, and online bookings — help small businesses get online fast with a public page, hours, and booking without heavy setup.',
