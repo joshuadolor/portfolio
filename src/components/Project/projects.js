@@ -14,11 +14,11 @@ import imgTravelLeisure from '../../assets/travelandleisure.webp'
 
 export default [
   {
-    title: 'TopBuild',
-    image: imgTopbuild,
-    summary: 'Investor relations website for TopBuild Corp — corporate info, financials, SEC filings, and stock data.',
+    title: 'Liberty Live Holdings',
+    image: imgLiberty,
+    summary: 'Investor relations site for Liberty Live Holdings, Inc. (LLYVA) — company overview, news, SEC filings, and financial information.',
     skills: ['Insite', 'jQuery', 'SASS', 'Bootstrap', 'PHP'],
-    link: 'https://topbuild.com/',
+    link: 'https://www.libertyliveholdings.com/',
     featured: true,
     external: true,
     ctaLabel: 'Open project'
@@ -52,18 +52,18 @@ export default [
     image: imgMamaFina,
   },
   {
+    title: 'TopBuild',
+    image: imgTopbuild,
+    summary: 'Investor relations website for TopBuild Corp — corporate info, financials, SEC filings, and stock data.',
+    skills: ['Insite', 'jQuery', 'SASS', 'Bootstrap', 'PHP'],
+    link: 'https://topbuild.com/'
+  },
+  {
     title: 'Travel + Leisure Investor Relations',
     summary: 'Investor relations platform for Travel + Leisure, Inc. — financial results, presentations, SEC filings, and stock data.',
     skills: ['Insite', 'jQuery', 'SASS', 'Bootstrap', 'PHP'],
     link: 'https://investor.travelandleisureco.com/',
     image: imgTravelLeisure,
-  },
-  {
-    title: 'Liberty Live Holdings',
-    image: imgLiberty,
-    summary: 'Investor relations site for Liberty Live Holdings, Inc. (LLYVA) — company overview, news, SEC filings, and financial information.',
-    skills: ['Insite', 'jQuery', 'SASS', 'Bootstrap', 'PHP'],
-    link: 'https://www.libertyliveholdings.com/'
   },
   {
     title: 'Lyft Investor Relations',

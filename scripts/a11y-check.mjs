@@ -279,7 +279,7 @@ async function run() {
     check(
       "JSON-LD ItemList matches 3 focused cases; Aperture in development",
       listNames.length === 3 &&
-        ["TopBuild investor relations", "QRestoo"].every((n) => listNames.includes(n)) &&
+        ["Liberty Live Holdings investor relations", "QRestoo"].every((n) => listNames.includes(n)) &&
         !listNames.includes("Accessibility & Release Gates") &&
         !!aperture &&
         /in development/i.test(aperture.description || ""),
@@ -324,7 +324,7 @@ async function run() {
     const chapterTitles = chapters.map((c) => c.text.trim().split("\n")[0]);
     const orderOk =
       chapters.length === 3 &&
-      /TopBuild/.test(chapters[0]?.text || "") &&
+      /Liberty Live Holdings/.test(chapters[0]?.text || "") &&
       /Aperture \(eKYC & OCR Pipeline\)/.test(chapters[1]?.text || "") &&
       /QRestoo/.test(chapters[2]?.text || "");
     const apertureOk =
@@ -442,8 +442,9 @@ async function run() {
     await raw.goto(base, { waitUntil: "domcontentloaded" });
     const staticText = await raw.evaluate(() => document.getElementById("root").innerText);
     const needles = [
-      "TopBuild",
+      "Liberty Live Holdings",
       "QRestoo",
+      "TopBuild",
       "Aperture (eKYC & OCR Pipeline)",
       "Userway",
       "HURIDOCS",
