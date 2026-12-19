@@ -33,16 +33,6 @@ export default [
     ctaLabel: 'In development'
   },
   {
-    title: 'Accessibility & Release Gates',
-    summary:
-      'Audit-to-sign-off practice grounded in WCAG work at Userway: WCAG 2.2 and EAA reviews, keyboard and assistive-tech testing, semantic and ARIA remediation, and release gates that stop regressions before deploy.',
-    skills: ['WCAG 2.2', 'EAA', 'ARIA', 'axe-core', 'Playwright', 'React', 'Vue'],
-    link: '#contact',
-    featured: true,
-    internal: true,
-    ctaLabel: 'Discuss an audit'
-  },
-  {
     title: 'QRestoo',
     summary:
       'Business catalog, QR codes, and online bookings — help small businesses get online fast with a public page, hours, and booking without heavy setup.',

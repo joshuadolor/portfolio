@@ -108,7 +108,7 @@ export default function ExperienceSection() {
             data-exp-head
             className="mt-4 text-mute leading-relaxed max-w-[28ch]"
           >
-            10+ years across regulated investor portals, accessibility audits,
+            10+ years across regulated investor portals, accessible UIs,
             and product delivery — AI accelerates the build, not the sign-off.
           </p>
         </aside>

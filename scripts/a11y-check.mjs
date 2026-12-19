@@ -15,7 +15,7 @@
  *   9. Positioning shift (Accountable AI systems):
  *      - exact <title>, hero eyebrow/H1/subheadline/CTAs/credibility strip
  *      - 3-card offer matrix in the contact section
- *      - 4 focused featured-work chapters including Aperture (in development)
+ *      - 3 focused featured-work chapters including Aperture (in development)
  *      - footer closing + entity lines
  *      - JSON-LD Person jobTitle/knowsAbout/affiliation + ItemList
  *
@@ -277,9 +277,10 @@ async function run() {
     const listNames = listItems.map((i) => i.name);
     const aperture = listItems.find((i) => /Aperture/.test(i.name || ""));
     check(
-      "JSON-LD ItemList matches 4 focused cases; Aperture in development",
-      listNames.length === 4 &&
-        ["TopBuild investor relations", "Accessibility & Release Gates", "QRestoo"].every((n) => listNames.includes(n)) &&
+      "JSON-LD ItemList matches 3 focused cases; Aperture in development",
+      listNames.length === 3 &&
+        ["TopBuild investor relations", "QRestoo"].every((n) => listNames.includes(n)) &&
+        !listNames.includes("Accessibility & Release Gates") &&
         !!aperture &&
         /in development/i.test(aperture.description || ""),
       listNames.join(" | ")
@@ -311,7 +312,7 @@ async function run() {
     );
     await page.mouse.move(0, 0);
 
-    // ---- 2b. Featured work (4 focused cases) -------------------------
+    // ---- 2b. Featured work (3 focused cases) -------------------------
     const chapters = await page.evaluate(() =>
       [...document.querySelectorAll("#projects [data-work-chapter]")].map((el) => ({
         index: el.getAttribute("data-index"),
@@ -322,24 +323,21 @@ async function run() {
     );
     const chapterTitles = chapters.map((c) => c.text.trim().split("\n")[0]);
     const orderOk =
-      chapters.length === 4 &&
+      chapters.length === 3 &&
       /TopBuild/.test(chapters[0]?.text || "") &&
       /Aperture \(eKYC & OCR Pipeline\)/.test(chapters[1]?.text || "") &&
-      /Accessibility & Release Gates/.test(chapters[2]?.text || "") &&
-      /QRestoo/.test(chapters[3]?.text || "");
+      /QRestoo/.test(chapters[2]?.text || "");
     const apertureOk =
       /In development/i.test(chapters[1]?.text || "") &&
       !chapters[1]?.href &&
       /not a standalone government-ID validity/i.test(chapters[1]?.text || "");
-    const gatesOk =
-      chapters[2]?.href === "#contact" && /Discuss an audit/i.test(chapters[2]?.text || "");
     const externalOk =
       chapters[0]?.target === "_blank" &&
       /Open project/i.test(chapters[0]?.text || "") &&
-      chapters[3]?.target === "_blank" &&
-      /Open project/i.test(chapters[3]?.text || "");
+      chapters[2]?.target === "_blank" &&
+      /Open project/i.test(chapters[2]?.text || "");
     check(
-      "Featured work: 4 focused cases in order",
+      "Featured work: 3 focused cases in order",
       orderOk,
       chapterTitles.join(" | ")
     );
@@ -347,11 +345,6 @@ async function run() {
       "Aperture labelled in development, no external link",
       apertureOk,
       chapters[1]?.href ? `href=${chapters[1].href}` : "no href"
-    );
-    check(
-      "Accessibility & Release Gates links to #contact",
-      gatesOk,
-      chapters[2]?.href || "no href"
     );
     check("External project chapters open in a new tab", externalOk, "");
 
@@ -367,7 +360,7 @@ async function run() {
       })
     );
     const minTarget = dotBoxes.every((b) => b.w >= 24 && b.h >= 24);
-    check("Right-rail dots >= 24x24 px", dotBoxes.length === 4 && minTarget, `${dotBoxes.length} dots: ${dotBoxes.map((b) => `${Math.round(b.w)}x${Math.round(b.h)}`).join(", ")}`);
+    check("Right-rail dots >= 24x24 px", dotBoxes.length === 3 && minTarget, `${dotBoxes.length} dots: ${dotBoxes.map((b) => `${Math.round(b.w)}x${Math.round(b.h)}`).join(", ")}`);
     let overlaps = 0;
     for (let i = 0; i < dotBoxes.length; i += 1) {
       for (let j = i + 1; j < dotBoxes.length; j += 1) {
@@ -452,7 +445,6 @@ async function run() {
       "TopBuild",
       "QRestoo",
       "Aperture (eKYC & OCR Pipeline)",
-      "Accessibility & Release Gates",
       "Userway",
       "HURIDOCS",
       "Accenture",
