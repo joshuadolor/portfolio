@@ -38,7 +38,7 @@ export default [
   {
     title: 'WhoIsHireable.com (Multi-tenant ATS)',
     summary:
-      'Multi-tenant applicant tracking for Philippine hiring teams: tenant subdomains, role-specific apply questions and pipelines, Google sign-in, interviews and assessments, and offer letters with e-signature or print-and-upload. Hired opens a DOLE 201 onboarding checklist and hire CSV handoff.',
+      'Multi-tenant applicant tracking for Philippine hiring teams — the first tenant of the Aperture identity-verification platform. One apply link per role with typed, coloured stages and pre- and post-stage requirements, assessments, interviews, e-signed or print-and-upload offers and contracts with countersign, a public CV with a branded QR code, and a per-document verdict on every requirement upload. Hired opens a DOLE 201 onboarding checklist and hire CSV handoff for finance.',
     skills: ['Bun', 'Hono', 'React', 'PostgreSQL', 'Zod'],
     link: 'https://whoishireable.com',
     image: imgWhoIsHireable,

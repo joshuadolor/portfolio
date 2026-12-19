@@ -293,8 +293,13 @@ async function run() {
         !!hireable &&
         hireable.url === "https://whoishireable.com" &&
         /early access/i.test(hireable.description || "") &&
+        /first tenant of the Aperture identity-verification platform/i.test(hireable.description || "") &&
+        /pre-\/post-stage requirements/i.test(hireable.description || "") &&
+        /public CVs? with QR code/i.test(hireable.description || "") &&
+        /per-document upload review/i.test(hireable.description || "") &&
+        /hire CSV/i.test(hireable.description || "") &&
         !/in development/i.test(hireable.description || "") &&
-        !/Laravel|Stripe|rules-first/i.test(hireable.description || "") &&
+        !/Laravel|Stripe|rules-first/i.test(JSON.stringify(hireable)) &&
         !!solar &&
         solar.url === "https://solarloadout.com" &&
         /3D/i.test(solar.description || "") &&
@@ -357,7 +362,12 @@ async function run() {
     const hireableOk =
       /Live · Early access/i.test(chapterText[2] || "") &&
       /multi-tenant applicant tracking/i.test(chapterText[2] || "") &&
+      /first tenant of the Aperture identity-verification platform/i.test(chapterText[2] || "") &&
       /DOLE 201/i.test(chapterText[2] || "") &&
+      /pre- and post-stage requirements/i.test(chapterText[2] || "") &&
+      /public CV with a branded QR code/i.test(chapterText[2] || "") &&
+      /per-document/i.test(chapterText[2] || "") &&
+      /hire CSV/i.test(chapterText[2] || "") &&
       /Bun · Hono · React · PostgreSQL · Zod/.test(chapterText[2] || "") &&
       !/rules-first match scoring/i.test(chapterText[2] || "") &&
       !/Stripe/i.test(chapterText[2] || "") &&
@@ -539,6 +549,7 @@ async function run() {
       "Live · Early access",
       "React Three Fiber",
       "DOLE 201",
+      "per-document",
       "Userway",
       "HURIDOCS",
       "Accenture",
