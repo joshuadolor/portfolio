@@ -284,8 +284,13 @@ async function run() {
         !!aperture &&
         /in development/i.test(aperture.description || "") &&
         (() => {
-          const hireable = listItems.find((i) => /WhoIsHireable/.test(i.name || ""));
-          return !!hireable && /in development/i.test(hireable.description || "") && !hireable.url;
+          const hireable = listItems.find((i) => /WhoIsHireable\.com \(ATS Lite\)/.test(i.name || ""));
+          return (
+            !!hireable &&
+            /in development/i.test(hireable.description || "") &&
+            /whoishireable\.com/i.test(hireable.description || "") &&
+            !hireable.url
+          );
         })(),
       listNames.join(" | ")
     );
@@ -330,10 +335,13 @@ async function run() {
       chapters.length === 4 &&
       /Liberty Live Holdings/.test(chapters[0]?.text || "") &&
       /Aperture \(eKYC & OCR Pipeline\)/.test(chapters[1]?.text || "") &&
-      /WhoIsHireable/.test(chapters[2]?.text || "") &&
+      /WhoIsHireable\.com \(ATS Lite\)/.test(chapters[2]?.text || "") &&
       /QRestoo/.test(chapters[3]?.text || "");
     const hireableOk =
       /In development/i.test(chapters[2]?.text || "") &&
+      /whoishireable\.com/i.test(chapters[2]?.text || "") &&
+      /rules-first match scoring/i.test(chapters[2]?.text || "") &&
+      !/ATS Platform/i.test(chapters[2]?.text || "") &&
       !chapters[2]?.href;
     const apertureOk =
       /In development/i.test(chapters[1]?.text || "") &&
@@ -355,7 +363,7 @@ async function run() {
       chapters[1]?.href ? `href=${chapters[1].href}` : "no href"
     );
     check(
-      "WhoIsHireable labelled in development, no external link",
+      "WhoIsHireable.com labelled in development, no external link",
       hireableOk,
       chapters[2]?.href ? `href=${chapters[2].href}` : "no href"
     );
@@ -459,7 +467,7 @@ async function run() {
       "QRestoo",
       "TopBuild",
       "Aperture (eKYC & OCR Pipeline)",
-      "WhoIsHireable (ATS Platform)",
+      "WhoIsHireable.com (ATS Lite)",
       "Userway",
       "HURIDOCS",
       "Accenture",

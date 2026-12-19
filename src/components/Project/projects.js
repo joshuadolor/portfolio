@@ -33,10 +33,10 @@ export default [
     ctaLabel: 'In development'
   },
   {
-    title: 'WhoIsHireable (ATS Platform)',
+    title: 'WhoIsHireable.com (ATS Lite)',
     summary:
-      'In development — multi-tenant applicant tracking system for small teams: subdomain company workspaces, job postings with public apply pages, candidate applications, and a 7-day trial with Stripe billing. Built on Laravel with Inertia + Vue.',
-    skills: ['Laravel', 'Vue', 'Inertia', 'Tailwind', 'SQLite', 'Stripe', 'Playwright'],
+      'In development — multi-tenant hiring app with per-company subdomains, a 7-day trial and Stripe Cashier billing, public job boards, candidate applications with rules-first match scoring (optional LLM blend), resume parsing with a user-verification step, and gamified public resumes. Laravel, Inertia + Vue.',
+    skills: ['Laravel', 'Inertia', 'Vue', 'SQLite', 'Tailwind', 'Stripe', 'Playwright'],
     featured: true,
     status: 'In development',
     ctaLabel: 'In development'
