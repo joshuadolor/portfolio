@@ -12,6 +12,12 @@
  *   6. No requests to fonts.googleapis.com / fonts.gstatic.com
  *   7. Reduced motion: Three.js chunk is never requested
  *   8. Static HTML (no JS) contains project + work-history copy
+ *   9. Positioning shift (Accountable AI systems):
+ *      - exact <title>, hero eyebrow/H1/subheadline/CTAs/credibility strip
+ *      - 3-card offer matrix in the contact section
+ *      - 4 focused featured-work chapters including Aperture (in development)
+ *      - footer closing + entity lines
+ *      - JSON-LD Person jobTitle/knowsAbout/affiliation + ItemList
  *
  * Run: npm run build && npm run test:a11y
  */
@@ -137,8 +143,150 @@ async function run() {
     await page.goto(base, { waitUntil: "networkidle" });
     await axeScan(page, "/");
 
+    // ---- 1b. Positioning copy ----------------------------------------
+    const norm = (s) => (s || "").replace(/\s+/g, " ").trim();
+    const EXPECTED_TITLE =
+      "Joshua Dolor | AI Systems, Accessibility & Regulated Web Engineering";
+    const pageTitle = await page.title();
+    check(
+      "Exact <title> positioning",
+      pageTitle === EXPECTED_TITLE,
+      pageTitle
+    );
+
+    const heroCopy = await page.evaluate(() => {
+      const hero = document.getElementById("hero");
+      const h1 = hero?.querySelector("h1");
+      const strip = [...hero.querySelectorAll("[data-hero-strip] li")].map((li) =>
+        li.innerText.trim()
+      );
+      return {
+        text: hero?.innerText || "",
+        rawText: hero?.textContent || "",
+        h1: h1?.innerText || "",
+        primary: hero?.querySelector("[data-hero-primary-cta]")?.innerText || "",
+        secondary: hero?.querySelector("[data-hero-secondary-cta]")?.innerText || "",
+        strip,
+      };
+    });
+    const heroFlat = norm(heroCopy.text);
+    const heroRaw = norm(heroCopy.rawText);
+    const heroExpected = {
+      eyebrow: "AI systems integration · WCAG 2.2 compliance · High-stakes web",
+      h1: "Production AI pipelines and compliant interfaces — built for teams that can't afford outages.",
+      subheadline:
+        "10+ years engineering regulated investor portals, accessible UIs, and verified extraction workflows. AI accelerates the build; sign-off, reliability, and legal risk stay with me.",
+    };
+    check(
+      "Hero eyebrow exact",
+      heroRaw.includes(heroExpected.eyebrow),
+      heroRaw.includes(heroExpected.eyebrow) ? "" : "missing"
+    );
+    check(
+      "Hero H1 exact",
+      norm(heroCopy.h1) === heroExpected.h1,
+      heroCopy.h1
+    );
+    check(
+      "Hero subheadline exact",
+      heroFlat.includes(heroExpected.subheadline),
+      heroFlat.includes(heroExpected.subheadline) ? "" : "missing"
+    );
+    check(
+      "Hero CTAs exact",
+      norm(heroCopy.primary) === "Book a Technical Audit" &&
+        norm(heroCopy.secondary) === "View Case Studies",
+      `${heroCopy.primary} / ${heroCopy.secondary}`
+    );
+    const stripExpected = [
+      "ADA & EAA Accessibility Audits",
+      "SEC / IR & Regulated Data",
+      "LLM / OCR Verification Gates",
+      "Laravel · React · Vue",
+    ];
+    check(
+      "Hero credibility strip replaces AI tool rows",
+      JSON.stringify(heroCopy.strip.map(norm)) === JSON.stringify(stripExpected) &&
+        !/Cursor · Claude|Claude Code/.test(heroFlat),
+      heroCopy.strip.join(" | ")
+    );
+
+    const offers = await page.evaluate(() =>
+      [...document.querySelectorAll("#contact article")].map((el) => el.textContent)
+    );
+    const offerExpected = [
+      {
+        title: "WCAG 2.2 & EAA Remediation",
+        audience: "US/EU SaaS, fintech, commerce",
+        scope: "Audit, keyboard/ARIA fixes, release sign-off (fixed scope or monthly).",
+      },
+      {
+        title: "Applied AI & OCR Guardrails",
+        audience: "Ops, eKYC, document-heavy teams",
+        scope: "Fine-tuned extraction, schema validation, confidence routing, fallback queues.",
+      },
+      {
+        title: "Legacy Modernization Retainer",
+        audience: "PHP/Laravel, jQuery, CMS-bound orgs",
+        scope: "Safe refactors, IR/portal stability, fractional senior ownership.",
+      },
+    ];
+    const offerFlat = offers.map(norm);
+    const missingOffers = offerExpected.filter(
+      (o) => !offerFlat.some((card) => card.includes(o.title) && card.includes(o.audience) && card.includes(o.scope))
+    );
+    check(
+      "Offer matrix: 3 exact cards",
+      offers.length === 3 && missingOffers.length === 0,
+      missingOffers.length ? `missing: ${missingOffers.map((o) => o.title).join(", ")}` : `${offers.length} cards`
+    );
+    const contactText = norm(await page.locator("#contact").innerText());
+    check(
+      'Old "Need an engineer who actually uses AI?" pitch removed',
+      !/Need an engineer who actually uses AI/i.test(contactText),
+      ""
+    );
+
+    const footerText = norm(await page.locator("footer").first().innerText());
+    check(
+      "Footer closing + entity lines exact",
+      footerText.includes("Accountable delivery for regulated products and AI-enabled workflows.") &&
+        footerText.includes("Principal, DLR Web Solutions LLC · Remote (US / EU time zones)"),
+      footerText
+    );
+
+    const ldGraph = await page.evaluate(() =>
+      [...document.querySelectorAll('script[type="application/ld+json"]')]
+        .map((s) => JSON.parse(s.textContent))
+        .flatMap((d) => (Array.isArray(d["@graph"]) ? d["@graph"] : [d]))
+    );
+    const person = ldGraph.find((n) => n["@type"] === "Person");
+    const org = ldGraph.find((n) => n["@type"] === "Organization");
+    const list = ldGraph.find((n) => n["@type"] === "ItemList");
+    const knows = Array.isArray(person?.knowsAbout) ? person.knowsAbout : [];
+    const knowsRequired = ["WCAG 2.2", "EAA compliance", "Applied AI / OCR verification", "React", "Vue.js", "Laravel"];
+    check(
+      "JSON-LD Person jobTitle, knowsAbout, affiliation",
+      person?.jobTitle === "Senior Web & AI Systems Engineer" &&
+        knowsRequired.every((k) => knows.includes(k)) &&
+        person?.affiliation?.["@id"] === "https://joshuadolor.com/#organization" &&
+        org?.name === "DLR Web Solutions LLC",
+      JSON.stringify({ jobTitle: person?.jobTitle, affiliation: person?.affiliation, knows })
+    );
+    const listItems = (list?.itemListElement || []).map((e) => e.item || {});
+    const listNames = listItems.map((i) => i.name);
+    const aperture = listItems.find((i) => /Aperture/.test(i.name || ""));
+    check(
+      "JSON-LD ItemList matches 4 focused cases; Aperture in development",
+      listNames.length === 4 &&
+        ["TopBuild investor relations", "Accessibility & Release Gates", "QRestoo"].every((n) => listNames.includes(n)) &&
+        !!aperture &&
+        /in development/i.test(aperture.description || ""),
+      listNames.join(" | ")
+    );
+
     // ---- 2. Hero CTA contrast ---------------------------------------
-    const cta = page.locator('#hero a[download]').first();
+    const cta = page.locator("#hero [data-hero-primary-cta]").first();
     const ctaStyles = async () =>
       cta.evaluate((el) => {
         const s = getComputedStyle(el);
@@ -152,16 +300,60 @@ async function run() {
     const hoverStyle = await ctaStyles();
     const hoverContrast = contrast(parseRgb(hoverStyle.color), parseRgb(hoverStyle.bg));
     check(
-      "Hero Download CV contrast default >= 4.5:1",
+      "Hero primary CTA contrast default >= 4.5:1",
       baseContrast >= 4.5,
       `${baseContrast.toFixed(2)}:1 (${baseStyle.bg} on ${baseStyle.color})`
     );
     check(
-      "Hero Download CV contrast hover >= 4.5:1 and distinct",
+      "Hero primary CTA contrast hover >= 4.5:1 and distinct",
       hoverContrast >= 4.5 && hoverStyle.bg !== baseStyle.bg,
       `${hoverContrast.toFixed(2)}:1 (${hoverStyle.bg})`
     );
     await page.mouse.move(0, 0);
+
+    // ---- 2b. Featured work (4 focused cases) -------------------------
+    const chapters = await page.evaluate(() =>
+      [...document.querySelectorAll("#projects [data-work-chapter]")].map((el) => ({
+        index: el.getAttribute("data-index"),
+        href: el.getAttribute("href"),
+        target: el.getAttribute("target"),
+        text: el.innerText,
+      }))
+    );
+    const chapterTitles = chapters.map((c) => c.text.trim().split("\n")[0]);
+    const orderOk =
+      chapters.length === 4 &&
+      /TopBuild/.test(chapters[0]?.text || "") &&
+      /Aperture \(eKYC & OCR Pipeline\)/.test(chapters[1]?.text || "") &&
+      /Accessibility & Release Gates/.test(chapters[2]?.text || "") &&
+      /QRestoo/.test(chapters[3]?.text || "");
+    const apertureOk =
+      /In development/i.test(chapters[1]?.text || "") &&
+      !chapters[1]?.href &&
+      /not a standalone government-ID validity/i.test(chapters[1]?.text || "");
+    const gatesOk =
+      chapters[2]?.href === "#contact" && /Discuss an audit/i.test(chapters[2]?.text || "");
+    const externalOk =
+      chapters[0]?.target === "_blank" &&
+      /Open project/i.test(chapters[0]?.text || "") &&
+      chapters[3]?.target === "_blank" &&
+      /Open project/i.test(chapters[3]?.text || "");
+    check(
+      "Featured work: 4 focused cases in order",
+      orderOk,
+      chapterTitles.join(" | ")
+    );
+    check(
+      "Aperture labelled in development, no external link",
+      apertureOk,
+      chapters[1]?.href ? `href=${chapters[1].href}` : "no href"
+    );
+    check(
+      "Accessibility & Release Gates links to #contact",
+      gatesOk,
+      chapters[2]?.href || "no href"
+    );
+    check("External project chapters open in a new tab", externalOk, "");
 
     // ---- 3. Right-rail dot hitboxes ---------------------------------
     await page.evaluate(() => {
@@ -175,7 +367,7 @@ async function run() {
       })
     );
     const minTarget = dotBoxes.every((b) => b.w >= 24 && b.h >= 24);
-    check("Right-rail dots >= 24x24 px", dotBoxes.length === 6 && minTarget, `${dotBoxes.length} dots: ${dotBoxes.map((b) => `${Math.round(b.w)}x${Math.round(b.h)}`).join(", ")}`);
+    check("Right-rail dots >= 24x24 px", dotBoxes.length === 4 && minTarget, `${dotBoxes.length} dots: ${dotBoxes.map((b) => `${Math.round(b.w)}x${Math.round(b.h)}`).join(", ")}`);
     let overlaps = 0;
     for (let i = 0; i < dotBoxes.length; i += 1) {
       for (let j = i + 1; j < dotBoxes.length; j += 1) {
@@ -256,10 +448,26 @@ async function run() {
     const raw = await noJs.newPage();
     await raw.goto(base, { waitUntil: "domcontentloaded" });
     const staticText = await raw.evaluate(() => document.getElementById("root").innerText);
-    const needles = ["TopBuild", "QRestoo", "Liberty Live", "Userway", "HURIDOCS", "Accenture", "AI Automation with Claude"];
+    const needles = [
+      "TopBuild",
+      "QRestoo",
+      "Aperture (eKYC & OCR Pipeline)",
+      "Accessibility & Release Gates",
+      "Userway",
+      "HURIDOCS",
+      "Accenture",
+      "AI Automation with Claude",
+      "WCAG 2.2 & EAA Remediation",
+      "Applied AI & OCR Guardrails",
+      "Legacy Modernization Retainer",
+      "Accountable delivery for regulated products and AI-enabled workflows.",
+      "Principal, DLR Web Solutions LLC · Remote (US / EU time zones)",
+      "Book a Technical Audit",
+      "View Case Studies",
+    ];
     const missing = needles.filter((n) => !staticText.includes(n));
     check(
-      "Static HTML contains projects and work history without JS",
+      "Static HTML contains projects, offers, footer and work history without JS",
       missing.length === 0,
       missing.length ? `missing: ${missing.join(", ")}` : `${needles.length} facts present`
     );

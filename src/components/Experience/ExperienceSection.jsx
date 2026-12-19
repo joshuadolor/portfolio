@@ -108,8 +108,8 @@ export default function ExperienceSection() {
             data-exp-head
             className="mt-4 text-mute leading-relaxed max-w-[28ch]"
           >
-            Current roles run on Cursor, Claude, and Claude Code — with
-            accessibility and quality still owned end to end.
+            10+ years across regulated investor portals, accessibility audits,
+            and product delivery — AI accelerates the build, not the sign-off.
           </p>
         </aside>
 

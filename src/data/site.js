@@ -1,21 +1,30 @@
 /** Site-wide copy (business, footer, hero, etc.) */
 
-export const dlrHeroNote =
-  "Principal, DLR Web Solutions — QRestoo, Mama Fina's, and client platforms.";
+export const dlrFooterLine =
+  "Principal, DLR Web Solutions LLC · Remote (US / EU time zones)";
 
-export const dlrFooterLine = "Principal · DLR Web Solutions LLC";
+export const footerClosingLine =
+  "Accountable delivery for regulated products and AI-enabled workflows.";
 
 /** Company site — the footer business line links here. */
 export const dlrHref = "https://dlrwebsolutions.com/";
 
 export const heroCopy = {
-  status: "Open to opportunities",
   brand: "Joshua Dolor",
-  role: "Senior web engineer",
-  subhead: "Senior web engineer. Ships with AI.",
-  tagline:
-    "Cursor, Claude, and Claude Code every day — Laravel, React, Vue. Faster delivery. Same ownership of architecture and quality.",
-  pill: "Faster elsewhere, further with AI — and I still own the craft.",
+  entity: "Principal, DLR Web Solutions LLC",
+  eyebrow: "AI systems integration · WCAG 2.2 compliance · High-stakes web",
+  headline:
+    "Production AI pipelines and compliant interfaces — built for teams that can't afford outages.",
+  subhead:
+    "10+ years engineering regulated investor portals, accessible UIs, and verified extraction workflows. AI accelerates the build; sign-off, reliability, and legal risk stay with me.",
+  primaryCta: { label: "Book a Technical Audit", href: "#contact" },
+  secondaryCta: { label: "View Case Studies", href: "#projects" },
+  credibility: [
+    "ADA & EAA Accessibility Audits",
+    "SEC / IR & Regulated Data",
+    "LLM / OCR Verification Gates",
+    "Laravel · React · Vue",
+  ],
   ctaLabel: "Download CV",
   ctaHref: "./JoshuaDolor.pdf",
 };

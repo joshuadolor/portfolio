@@ -11,7 +11,7 @@ import SkillsSection from "./components/Skills/SkillsSection";
 import ContactSection from "./components/Contact/ContactSection";
 import Footer from "./components/Footer";
 import { navItems } from "./data/navItems";
-import { dlrFooterLine, dlrHref, heroCopy } from "./data/site";
+import { dlrFooterLine, dlrHref, footerClosingLine, heroCopy } from "./data/site";
 
 export default function App() {
   return (
@@ -32,10 +32,13 @@ export default function App() {
         <main id="main-content" className="relative z-10">
           <Hero
             brand={heroCopy.brand}
-            role={heroCopy.role}
-            pill={heroCopy.pill}
-            ctaLabel={heroCopy.ctaLabel}
-            ctaHref={heroCopy.ctaHref}
+            entity={heroCopy.entity}
+            eyebrow={heroCopy.eyebrow}
+            headline={heroCopy.headline}
+            subhead={heroCopy.subhead}
+            primaryCta={heroCopy.primaryCta}
+            secondaryCta={heroCopy.secondaryCta}
+            credibility={heroCopy.credibility}
           />
           <ProjectsSection />
           <ExperienceSection />
@@ -45,6 +48,7 @@ export default function App() {
 
         <Footer
           copyright={`© ${new Date().getFullYear()} Joshua Dolor`}
+          closingLine={footerClosingLine}
           businessLine={dlrFooterLine}
           businessHref={dlrHref}
         />

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { scrollToHash } from "../../lib/scrollToHash";
 import projects from "./projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const featured = projects.filter((p) => !p.isOutdated).slice(0, 6);
+const featured = projects.filter((p) => p.featured);
 
 /** Subtle OLED tints — Robin color-shifts without leaving brand */
 const chapterTints = [
@@ -20,6 +21,11 @@ const chapterTints = [
 /**
  * Full-viewport project stages — robin-noguier.com composition:
  * left copy, right media, edge progress, one job per screen.
+ *
+ * Chapters are conditional:
+ *   - external project link  → anchor opening in a new tab
+ *   - internal anchor        → anchor that smooth-scrolls within the page
+ *   - no link (in progress)  → non-interactive article with a status label
  */
 export default function ProjectsSection() {
   const scopeRef = useRef(null);
@@ -224,111 +230,169 @@ export default function ProjectsSection() {
       </nav>
 
       <ul className="list-none p-0 m-0">
-        {featured.map((project, idx) => (
-          <li key={project.title}>
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-work-chapter
-              data-index={idx}
-              className="work-stage group relative flex min-h-[100svh] items-stretch no-underline text-inherit cursor-pointer overflow-hidden"
-            >
-              <div
-                data-work-veil
-                className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${chapterTints[idx % chapterTints.length]}`}
-                aria-hidden="true"
-              />
+        {featured.map((project, idx) => {
+          const isExternal = Boolean(project.external);
+          const isInternal = Boolean(project.internal);
+          const isLinked = isExternal || isInternal;
+          const Tag = isLinked ? "a" : "div";
+          const linkProps = isExternal
+            ? {
+                href: project.link,
+                target: "_blank",
+                rel: "noopener noreferrer",
+              }
+            : isInternal
+              ? {
+                  href: project.link,
+                  onClick: (e) => {
+                    e.preventDefault();
+                    scrollToHash(project.link);
+                    document
+                      .getElementById(project.link.slice(1))
+                      ?.focus({ preventScroll: true });
+                  },
+                }
+              : {};
 
-              <div className="relative z-10 flex w-full max-w-content mx-auto flex-col md:flex-row md:items-center gap-8 md:gap-10 px-6 py-24 md:py-0">
-                {/* Left — copy column */}
-                <div className="flex-1 min-w-0 md:max-w-[46%] flex flex-col justify-center">
-                  <span
-                    className="text-xs font-semibold tabular-nums text-primary tracking-[0.2em]"
-                    aria-hidden="true"
-                  >
-                    {String(idx + 1).padStart(2, "0")} /{" "}
-                    {String(featured.length).padStart(2, "0")}
-                  </span>
-                  <h3
-                    data-work-title
-                    className="mt-4 font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.92] tracking-tight text-paper group-hover:text-primary transition-colors duration-300"
-                  >
-                    {project.title}
-                  </h3>
-                  <p
-                    data-work-meta
-                    className="mt-6 text-paper/80 text-base md:text-lg leading-relaxed max-w-[34ch]"
-                  >
-                    {project.summary}
-                  </p>
-                  {project.skills?.length > 0 && (
+          return (
+            <li key={project.title}>
+              <Tag
+                {...linkProps}
+                data-work-chapter
+                data-index={idx}
+                className={`work-stage relative flex min-h-[100svh] items-stretch no-underline text-inherit overflow-hidden ${
+                  isLinked
+                    ? "group cursor-pointer"
+                    : "cursor-default"
+                }`}
+              >
+                <div
+                  data-work-veil
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${chapterTints[idx % chapterTints.length]}`}
+                  aria-hidden="true"
+                />
+
+                <div className="relative z-10 flex w-full max-w-content mx-auto flex-col md:flex-row md:items-center gap-8 md:gap-10 px-6 py-24 md:py-0">
+                  {/* Left — copy column */}
+                  <div className="flex-1 min-w-0 md:max-w-[46%] flex flex-col justify-center">
+                    <span
+                      className="text-xs font-semibold tabular-nums text-primary tracking-[0.2em]"
+                      aria-hidden="true"
+                    >
+                      {String(idx + 1).padStart(2, "0")} /{" "}
+                      {String(featured.length).padStart(2, "0")}
+                    </span>
+                    <h3
+                      data-work-title
+                      className={`mt-4 font-display text-[clamp(2.5rem,6.5vw,5.25rem)] leading-[0.95] tracking-tight text-paper transition-colors duration-300 ${
+                        isLinked ? "group-hover:text-primary" : ""
+                      }`}
+                    >
+                      {project.title}
+                    </h3>
                     <p
                       data-work-meta
-                      className="mt-4 text-sm text-mute"
+                      className="mt-6 text-paper/80 text-base md:text-lg leading-relaxed max-w-[40ch]"
                     >
-                      {project.skills.slice(0, 4).join(" · ")}
+                      {project.summary}
                     </p>
-                  )}
-                  <span
-                    data-work-meta
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-paper"
-                  >
-                    Open project
-                    <span
-                      aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:translate-x-1 text-primary"
+                    {project.skills?.length > 0 && (
+                      <p data-work-meta className="mt-4 text-sm text-mute">
+                        {project.skills.slice(0, 5).join(" · ")}
+                      </p>
+                    )}
+                    {isLinked ? (
+                      <span
+                        data-work-meta
+                        className="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-paper"
+                      >
+                        {project.ctaLabel || "Open project"}
+                        <span
+                          aria-hidden="true"
+                          className="transition-transform duration-200 group-hover:translate-x-1 text-primary"
+                        >
+                          →
+                        </span>
+                      </span>
+                    ) : (
+                      <span
+                        data-work-meta
+                        className="mt-8 inline-flex w-fit items-center gap-2 rounded-pill border border-secondary/50 bg-secondary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-secondary"
+                      >
+                        {project.status || "In development"}
+                      </span>
+                    )}
+
+                    {/* Bottom-left context chip (Robin thumbnail slot) */}
+                    <div
+                      data-work-thumb
+                      className="mt-10 md:mt-14 inline-flex items-center gap-3 rounded-xl border border-white/10 bg-dark/60 backdrop-blur-sm p-2 pr-4 max-w-xs"
                     >
-                      →
-                    </span>
-                  </span>
-
-                  {/* Bottom-left context chip (Robin thumbnail slot) */}
-                  <div
-                    data-work-thumb
-                    className="mt-10 md:mt-14 inline-flex items-center gap-3 rounded-xl border border-white/10 bg-dark/60 backdrop-blur-sm p-2 pr-4 max-w-xs"
-                  >
-                    {project.image ? (
-                      <img
-                        src={project.image}
-                        alt=""
-                        className="h-14 w-20 rounded-lg object-cover shrink-0"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : null}
-                    <span className="text-xs text-mute leading-snug">
-                      Case {String(idx + 1).padStart(2, "0")}
-                      <br />
-                      <span className="text-paper/90">Selected work</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Right — dominant media plane */}
-                {project.image && (
-                  <div className="relative w-full md:w-[52%] shrink-0 md:self-stretch flex items-center">
-                    <div className="relative w-full overflow-hidden rounded-2xl md:rounded-3xl bg-surface aspect-[4/3] md:aspect-[5/4] md:min-h-[70svh] md:max-h-[82svh] shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)]">
-                      <img
-                        data-work-media
-                        src={project.image}
-                        alt=""
-                        className="absolute inset-0 h-full w-full object-cover opacity-95 group-hover:opacity-100 transition-opacity duration-500 will-change-transform"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark/40 via-transparent to-transparent"
-                        aria-hidden="true"
-                      />
+                      {project.image ? (
+                        <img
+                          src={project.image}
+                          alt=""
+                          className="h-14 w-20 rounded-lg object-cover shrink-0"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : null}
+                      <span className="text-xs text-mute leading-snug">
+                        Case {String(idx + 1).padStart(2, "0")}
+                        <br />
+                        <span className="text-paper/90">
+                          {project.status || "Selected work"}
+                        </span>
+                      </span>
                     </div>
                   </div>
-                )}
-              </div>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </li>
-        ))}
+
+                  {/* Right — dominant media plane (or a quiet status panel) */}
+                  {project.image ? (
+                    <div className="relative w-full md:w-[52%] shrink-0 md:self-stretch flex items-center">
+                      <div className="relative w-full overflow-hidden rounded-2xl md:rounded-3xl bg-surface aspect-[4/3] md:aspect-[5/4] md:min-h-[70svh] md:max-h-[82svh] shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)]">
+                        <img
+                          data-work-media
+                          src={project.image}
+                          alt=""
+                          className={`absolute inset-0 h-full w-full object-cover opacity-95 transition-opacity duration-500 will-change-transform ${
+                            isLinked ? "group-hover:opacity-100" : ""
+                          }`}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <div
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark/40 via-transparent to-transparent"
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div
+                      className="relative w-full md:w-[52%] shrink-0 md:self-stretch flex items-center"
+                      aria-hidden="true"
+                    >
+                      <div className="relative w-full overflow-hidden rounded-2xl md:rounded-3xl border border-white/10 bg-surface/70 aspect-[4/3] md:aspect-[5/4] md:min-h-[70svh] md:max-h-[82svh] flex flex-col justify-between p-8 md:p-10">
+                        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-mute">
+                          {project.status || "In progress"}
+                        </span>
+                        <span className="font-display text-[clamp(2rem,4vw,3.5rem)] leading-[1] tracking-tight text-paper/90">
+                          {project.title}
+                        </span>
+                        <span className="text-sm text-mute">
+                          {project.skills?.join(" · ")}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+                {isExternal ? (
+                  <span className="sr-only"> (opens in a new tab)</span>
+                ) : null}
+              </Tag>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

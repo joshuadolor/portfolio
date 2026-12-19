@@ -9,10 +9,13 @@ import { scrollToHash } from "../../lib/scrollToHash";
  */
 export default function Hero({
   brand = heroCopy.brand,
-  role = heroCopy.role,
-  pill = heroCopy.pill,
-  ctaLabel = heroCopy.ctaLabel,
-  ctaHref = heroCopy.ctaHref,
+  entity = heroCopy.entity,
+  eyebrow = heroCopy.eyebrow,
+  headline = heroCopy.headline,
+  subhead = heroCopy.subhead,
+  primaryCta = heroCopy.primaryCta,
+  secondaryCta = heroCopy.secondaryCta,
+  credibility = heroCopy.credibility,
 }) {
   const rootRef = useRef(null);
 
@@ -30,7 +33,7 @@ export default function Hero({
     }
 
     const ctx = gsap.context(() => {
-      // Phase 1 — name alone in the void (welcome)
+      // Phase 1 — headline alone in the void (welcome)
       gsap.set(name, { opacity: 0, y: 28 });
       gsap.set(after, { opacity: 0, y: 18 });
 
@@ -58,6 +61,12 @@ export default function Hero({
     return () => ctx.revert();
   }, []);
 
+  const goTo = (hash, targetId) => (e) => {
+    e.preventDefault();
+    scrollToHash(hash);
+    document.getElementById(targetId)?.focus({ preventScroll: true });
+  };
+
   return (
     <section
       ref={rootRef}
@@ -66,19 +75,31 @@ export default function Hero({
       className="relative z-10 min-h-[100svh] flex flex-col justify-between overflow-hidden px-6 pt-28 pb-10 md:pt-32 md:pb-12"
     >
       <div className="relative max-w-content w-full mx-auto">
+        <p
+          data-hero-after
+          className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-paper"
+        >
+          {brand}
+          <span className="text-mute"> · {entity}</span>
+        </p>
+        <p
+          data-hero-after
+          className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-secondary"
+        >
+          {eyebrow}
+        </p>
         <h1
           id="hero-heading"
           data-hero-name
-          className="font-display outline-name text-[clamp(3.5rem,12vw,9rem)] leading-[0.92] tracking-tight"
+          className="mt-4 max-w-[21ch] font-display outline-name text-[clamp(2.4rem,5.4vw,4.5rem)] leading-[1.04] tracking-tight"
         >
-          {brand}
+          {headline}
         </h1>
         <p
           data-hero-after
-          className="mt-3 md:mt-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-paper"
+          className="mt-6 max-w-[58ch] text-base md:text-lg leading-relaxed text-paper/80"
         >
-          {role}
-          <span className="text-mute"> · Ships with AI</span>
+          {subhead}
         </p>
       </div>
 
@@ -86,37 +107,34 @@ export default function Hero({
         data-hero-after
         className="relative max-w-content w-full mx-auto flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8"
       >
-        <div className="max-w-md">
-          <p className="quote-pill">{pill}</p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a
-              href={ctaHref}
-              download={ctaHref?.endsWith?.(".pdf")}
-              className="inline-flex min-h-11 cursor-pointer items-center px-5 py-2.5 rounded-pill bg-action text-white text-sm font-semibold hover:bg-action-strong focus-visible:bg-action-strong active:bg-action-strong transition-colors duration-200"
-            >
-              {ctaLabel}
-            </a>
-            <a
-              href="#projects"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToHash("#projects");
-                document
-                  .getElementById("projects")
-                  ?.focus({ preventScroll: true });
-              }}
-              className="inline-flex min-h-11 cursor-pointer items-center px-5 py-2.5 rounded-pill border border-white/15 text-paper text-sm font-semibold hover:border-primary hover:text-primary transition-colors duration-200"
-            >
-              View work
-            </a>
-          </div>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={primaryCta.href}
+            data-hero-primary-cta
+            onClick={goTo(primaryCta.href, "contact")}
+            className="inline-flex min-h-11 cursor-pointer items-center px-5 py-2.5 rounded-pill bg-action text-white text-sm font-semibold hover:bg-action-strong focus-visible:bg-action-strong active:bg-action-strong transition-colors duration-200"
+          >
+            {primaryCta.label}
+          </a>
+          <a
+            href={secondaryCta.href}
+            data-hero-secondary-cta
+            onClick={goTo(secondaryCta.href, "projects")}
+            className="inline-flex min-h-11 cursor-pointer items-center px-5 py-2.5 rounded-pill border border-white/15 text-paper text-sm font-semibold hover:border-primary hover:text-primary transition-colors duration-200"
+          >
+            {secondaryCta.label}
+          </a>
         </div>
 
-        <p className="text-sm text-mute max-w-[16rem] sm:text-right leading-relaxed">
-          Cursor · Claude · Claude Code
-          <br />
-          Laravel · React · Vue
-        </p>
+        <ul
+          data-hero-strip
+          aria-label="Areas of practice"
+          className="list-none p-0 m-0 flex flex-wrap gap-x-4 gap-y-1.5 text-sm leading-relaxed text-mute sm:max-w-[18rem] sm:flex-col sm:items-end sm:text-right"
+        >
+          {credibility.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

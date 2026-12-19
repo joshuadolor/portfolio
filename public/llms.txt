@@ -1,6 +1,6 @@
 # Joshua Dolor
 
-> Senior web engineer who ships with AI. Principal, DLR Web Solutions LLC.
+> Senior Web & AI Systems Engineer. Principal, DLR Web Solutions LLC.
 
 - Site: https://joshuadolor.com/
 - Company: DLR Web Solutions LLC — https://dlrwebsolutions.com/
@@ -11,8 +11,13 @@
 
 ## Summary
 
-Joshua Dolor is a senior web engineer based in Spain (Comunidad Valenciana).
-He uses Cursor, Claude, and Claude Code daily while owning architecture, accessibility (WCAG), and delivery quality. Core stack: Laravel, React, Vue, JavaScript/TypeScript.
+Joshua Dolor is a Senior Web & AI Systems Engineer based in Spain (Comunidad Valenciana) with 10+ years engineering regulated investor portals, accessible UIs, and verified extraction workflows. AI accelerates the build; sign-off, reliability, and legal risk stay with him. Core stack: Laravel, React, Vue, JavaScript/TypeScript.
+
+## Focus areas
+
+- WCAG 2.2 & EAA accessibility remediation — audits, keyboard/ARIA fixes, release sign-off (fixed scope or monthly)
+- Applied AI & OCR guardrails — fine-tuned extraction, schema validation, confidence routing, fallback queues
+- Legacy modernization — safe refactors, IR/portal stability, fractional senior ownership for PHP/Laravel, jQuery, and CMS-bound organizations
 
 ## Notable credentials
 
@@ -28,4 +33,4 @@ Bachelor of Science in Information Technology with Specialization in Web and Mob
 
 ## Preferred citation
 
-Joshua Dolor, senior web engineer who ships with AI — https://joshuadolor.com/
+Joshua Dolor, Senior Web & AI Systems Engineer — https://joshuadolor.com/

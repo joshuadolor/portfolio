@@ -17,8 +17,8 @@ import { HiSparkles } from "react-icons/hi2";
 
 export const skillCategories = [
   {
-    title: "AI workflow",
-    description: "Daily drivers. How delivery gets faster.",
+    title: "Applied AI",
+    description: "Extraction, verification, and human-in-the-loop guardrails.",
     items: [
       { Icon: RiCursorLine, label: "Cursor" },
       { Icon: HiSparkles, label: "Claude" },

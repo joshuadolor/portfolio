@@ -18,7 +18,29 @@ export default [
     image: imgTopbuild,
     summary: 'Investor relations website for TopBuild Corp — corporate info, financials, SEC filings, and stock data.',
     skills: ['Insite', 'jQuery', 'SASS', 'Bootstrap', 'PHP'],
-    link: 'https://topbuild.com/'
+    link: 'https://topbuild.com/',
+    featured: true,
+    external: true,
+    ctaLabel: 'Open project'
+  },
+  {
+    title: 'Aperture (eKYC & OCR Pipeline)',
+    summary:
+      'In development — eKYC workflow focused on document extraction and checks — OCR and fine-tuned extraction, schema validation, confidence routing, and human fallback queues. Extraction and verification orchestration only, not a standalone government-ID validity service.',
+    skills: ['OCR', 'LLM extraction', 'Schema validation', 'Confidence routing'],
+    featured: true,
+    status: 'In development',
+    ctaLabel: 'In development'
+  },
+  {
+    title: 'Accessibility & Release Gates',
+    summary:
+      'Audit-to-sign-off practice grounded in WCAG work at Userway: WCAG 2.2 and EAA reviews, keyboard and assistive-tech testing, semantic and ARIA remediation, and release gates that stop regressions before deploy.',
+    skills: ['WCAG 2.2', 'EAA', 'ARIA', 'axe-core', 'Playwright', 'React', 'Vue'],
+    link: '#contact',
+    featured: true,
+    internal: true,
+    ctaLabel: 'Discuss an audit'
   },
   {
     title: 'QRestoo',
@@ -27,6 +49,9 @@ export default [
     skills: ['Laravel', 'Docker', 'VueJS', 'Tailwind', 'MySQL', 'Twilio'],
     link: 'https://qrestoo.com',
     image: imgQrestoo,
+    featured: true,
+    external: true,
+    ctaLabel: 'Open project'
   },
   {
     title: "Mama Fina's",

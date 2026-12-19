@@ -1,0 +1,1705 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Pre-edit review · Positioning shift for joshuadolor.com</title>
+    <style>
+      @font-face {
+        font-family: "Fraunces";
+        src: url("../public/fonts/fraunces-500-latin.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Fraunces";
+        src: url("../public/fonts/fraunces-400-italic-latin.woff2") format("woff2");
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Source Sans 3";
+        src: url("../public/fonts/source-sans-3-latin.woff2") format("woff2");
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --dark: #0a0a0a;
+        --surface: #141414;
+        --surface-2: #1a1a1a;
+        --paper: #f5f5f5;
+        --mute: #7a8499;
+        --stroke: #8b95a8;
+        --primary: #3b82f6;
+        --primary-strong: #2563eb;
+        --secondary: #f5b942;
+        --line: rgba(255, 255, 255, 0.1);
+        --line-strong: rgba(255, 255, 255, 0.18);
+        --ok: #86efac;
+        --warn: #fbbf24;
+        --radius: 14px;
+        --max: 1080px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--dark);
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(60rem 36rem at 85% -10%, rgba(59, 130, 246, 0.13), transparent 60%),
+          radial-gradient(46rem 30rem at -10% 20%, rgba(245, 185, 66, 0.07), transparent 55%),
+          var(--dark);
+        color: var(--paper);
+        font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      header.masthead {
+        padding: 4.5rem 0 2.75rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: 0 0 1.25rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--secondary);
+      }
+
+      .kicker::before {
+        content: "";
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 999px;
+        background: var(--secondary);
+        box-shadow: 0 0 0 4px rgba(245, 185, 66, 0.16);
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(2.35rem, 5.4vw, 4rem);
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+        max-width: 22ch;
+      }
+
+      .dek {
+        margin: 1.35rem 0 0;
+        max-width: 62ch;
+        font-size: 1.15rem;
+        color: #c9ced8;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.75rem;
+        margin-top: 1.75rem;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.32rem 0.72rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03);
+        font-size: 0.8rem;
+        color: #c9ced8;
+        white-space: nowrap;
+      }
+
+      .chip strong {
+        color: var(--paper);
+        font-weight: 600;
+      }
+
+      .chip--ok {
+        border-color: rgba(134, 239, 172, 0.4);
+        color: var(--ok);
+      }
+
+      main {
+        padding: 2.5rem 0 5rem;
+      }
+
+      section {
+        padding: 2.75rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      section:last-of-type {
+        border-bottom: 0;
+      }
+
+      .section-label {
+        margin: 0 0 0.55rem;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+
+      h2 {
+        margin: 0 0 0.85rem;
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+
+      h3 {
+        margin: 1.9rem 0 0.6rem;
+        font-size: 1.02rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: var(--paper);
+      }
+
+      p {
+        margin: 0 0 0.9rem;
+        color: #c9ced8;
+        max-width: 72ch;
+      }
+
+      p strong,
+      li strong {
+        color: var(--paper);
+        font-weight: 600;
+      }
+
+      a {
+        color: #8ab6ff;
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        color: var(--paper);
+      }
+
+      code,
+      .mono {
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 0.86em;
+      }
+
+      .callout {
+        display: flex;
+        gap: 0.9rem;
+        margin: 1.4rem 0 0;
+        padding: 1rem 1.15rem;
+        border: 1px solid rgba(245, 185, 66, 0.36);
+        border-left-width: 4px;
+        border-radius: 0 var(--radius) var(--radius) 0;
+        background: rgba(245, 185, 66, 0.07);
+        color: #e9e3d3;
+      }
+
+      .callout strong {
+        color: var(--secondary);
+      }
+
+      .callout--info {
+        border-color: rgba(59, 130, 246, 0.4);
+        background: rgba(59, 130, 246, 0.07);
+        color: #d7e3f7;
+      }
+
+      .callout--info strong {
+        color: #8ab6ff;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(20, 20, 20, 0.86);
+        padding: 1.2rem 1.25rem;
+      }
+
+      .panel h3 {
+        margin: 0 0 0.55rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+
+      .panel ul {
+        margin: 0;
+        padding-left: 1.1rem;
+        color: #c9ced8;
+      }
+
+      .panel li {
+        margin: 0.35rem 0;
+      }
+
+      .before {
+        color: #b9bfcc;
+      }
+
+      .before .strike {
+        text-decoration: line-through;
+        text-decoration-color: rgba(245, 185, 66, 0.65);
+        text-decoration-thickness: 1.5px;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 0.12rem 0.5rem;
+        border-radius: 999px;
+        border: 1px solid var(--line-strong);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #c9ced8;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+
+      .tag--locked {
+        border-color: rgba(134, 239, 172, 0.45);
+        color: var(--ok);
+        background: rgba(134, 239, 172, 0.08);
+      }
+
+      .tag--proposed {
+        border-color: rgba(59, 130, 246, 0.55);
+        color: #8ab6ff;
+        background: rgba(59, 130, 246, 0.1);
+      }
+
+      .tag--warn {
+        border-color: rgba(245, 185, 66, 0.55);
+        color: var(--secondary);
+        background: rgba(245, 185, 66, 0.09);
+      }
+
+      .tag--new {
+        border-color: rgba(134, 239, 172, 0.45);
+        color: var(--ok);
+        background: rgba(134, 239, 172, 0.08);
+      }
+
+      .table-wrap {
+        margin-top: 1.4rem;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(20, 20, 20, 0.86);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.94rem;
+        min-width: 640px;
+      }
+
+      th,
+      td {
+        padding: 0.85rem 1rem;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      th {
+        font-size: 0.72rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--mute);
+        background: rgba(255, 255, 255, 0.025);
+        white-space: nowrap;
+      }
+
+      td:first-child {
+        color: var(--paper);
+        font-weight: 600;
+      }
+
+      td code {
+        color: #cfe0ff;
+        word-break: break-word;
+      }
+
+      .copy-spec {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 1.4rem;
+      }
+
+      .copy-row {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 1rem;
+        padding: 0.95rem 1.1rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(20, 20, 20, 0.8);
+        align-items: baseline;
+      }
+
+      .copy-row dt {
+        margin: 0;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+
+      .copy-row dd {
+        margin: 0;
+        color: var(--paper);
+      }
+
+      .copy-row .quote {
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 500;
+        font-size: 1.2rem;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+      }
+
+      .copy-row .eyebrow {
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #d9dde6;
+      }
+
+      .copy-row .h1-preview {
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(1.5rem, 3vw, 2.1rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+
+      .strip-preview {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .strip-preview span {
+        padding: 0.28rem 0.65rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        font-size: 0.8rem;
+        color: #d9dde6;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .wire {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 1.4rem;
+      }
+
+      .wire-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #0d0d0d;
+        padding: 1.2rem;
+        overflow: hidden;
+      }
+
+      .wire-card .wire-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--mute);
+        margin: 0 0 1rem;
+      }
+
+      .wire-name {
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 2rem;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        color: var(--paper);
+        margin: 0 0 0.5rem;
+      }
+
+      .wire-kicker {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--paper);
+        margin: 0 0 0.9rem;
+      }
+
+      .wire-kicker span {
+        color: var(--mute);
+      }
+
+      .wire-pill {
+        display: inline-block;
+        margin: 0 0 0.75rem;
+        padding: 0.45rem 0.8rem;
+        border-radius: 999px;
+        background: #1a1a1a;
+        font-family: "Fraunces", Georgia, serif;
+        font-style: italic;
+        font-size: 0.82rem;
+        color: var(--paper);
+      }
+
+      .wire-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.95rem;
+      }
+
+      .wire-btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+      }
+
+      .wire-btn--primary {
+        background: var(--primary-strong);
+        color: #fff;
+      }
+
+      .wire-btn--ghost {
+        border: 1px solid var(--line-strong);
+        color: var(--paper);
+      }
+
+      .wire-tools {
+        font-size: 0.76rem;
+        color: var(--mute);
+        line-height: 1.45;
+      }
+
+      .wire-headline {
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 500;
+        font-size: 1.55rem;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: var(--paper);
+        margin: 0 0 0.7rem;
+      }
+
+      .wire-sub {
+        font-size: 0.8rem;
+        line-height: 1.45;
+        color: #c9ced8;
+        margin: 0 0 0.9rem;
+      }
+
+      .wire-note {
+        margin: 0.85rem 0 0;
+        font-size: 0.76rem;
+        color: var(--mute);
+      }
+
+      .offer-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .offer-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        padding: 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: linear-gradient(180deg, rgba(28, 28, 28, 0.92), rgba(16, 16, 16, 0.92));
+      }
+
+      .offer-card .offer-index {
+        font-size: 0.72rem;
+        color: var(--primary);
+        letter-spacing: 0.18em;
+        font-weight: 700;
+      }
+
+      .offer-card h3 {
+        margin: 0;
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 500;
+        font-size: 1.35rem;
+        line-height: 1.1;
+        letter-spacing: -0.015em;
+        color: var(--paper);
+      }
+
+      .offer-card .offer-audience {
+        margin: 0;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--secondary);
+      }
+
+      .offer-card .offer-scope {
+        margin: 0;
+        font-size: 0.92rem;
+        color: #c9ced8;
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .work-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(20, 20, 20, 0.86);
+        padding: 1.2rem 1.25rem;
+      }
+
+      .work-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.45rem;
+      }
+
+      .work-card .work-index {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        color: var(--primary);
+      }
+
+      .work-card h3 {
+        margin: 0 0 0.45rem;
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 500;
+        font-size: 1.45rem;
+        line-height: 1.08;
+        letter-spacing: -0.015em;
+      }
+
+      .work-card p {
+        margin: 0 0 0.6rem;
+        font-size: 0.92rem;
+        color: #c9ced8;
+      }
+
+      .work-card .skills {
+        font-size: 0.78rem;
+        color: var(--mute);
+        margin: 0;
+      }
+
+      .work-card .work-cta {
+        margin-top: 0.7rem;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #cfe0ff;
+      }
+
+      .steps {
+        counter-reset: step;
+        list-style: none;
+        margin: 1.4rem 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.7rem;
+      }
+
+      .steps li {
+        position: relative;
+        padding: 0.85rem 1rem 0.85rem 3.2rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(20, 20, 20, 0.8);
+        color: #c9ced8;
+      }
+
+      .steps li::before {
+        counter-increment: step;
+        content: counter(step);
+        position: absolute;
+        left: 0.95rem;
+        top: 0.82rem;
+        width: 1.55rem;
+        height: 1.55rem;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        background: rgba(59, 130, 246, 0.16);
+        border: 1px solid rgba(59, 130, 246, 0.45);
+        color: #cfe0ff;
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+
+      .steps code {
+        color: #cfe0ff;
+      }
+
+      .decision-list {
+        display: grid;
+        gap: 0.8rem;
+        margin-top: 1.4rem;
+      }
+
+      .decision {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 0.85rem;
+        padding: 1rem 1.15rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(20, 20, 20, 0.86);
+      }
+
+      .decision .num {
+        width: 1.6rem;
+        height: 1.6rem;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        border: 1px solid var(--line-strong);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--paper);
+      }
+
+      .decision h3 {
+        margin: 0 0 0.3rem;
+        font-size: 0.98rem;
+      }
+
+      .decision p {
+        margin: 0;
+        font-size: 0.92rem;
+      }
+
+      .decision .rec {
+        margin-top: 0.45rem;
+        font-size: 0.84rem;
+        color: var(--ok);
+      }
+
+      ul.plain {
+        margin: 0.9rem 0 0;
+        padding-left: 1.2rem;
+        color: #c9ced8;
+      }
+
+      ul.plain li {
+        margin: 0.4rem 0;
+      }
+
+      .two-col-list {
+        columns: 2;
+        column-gap: 2rem;
+      }
+
+      footer.review-footer {
+        padding: 2rem 0 3.5rem;
+        color: var(--mute);
+        font-size: 0.84rem;
+        border-top: 1px solid var(--line);
+      }
+
+      footer.review-footer p {
+        margin: 0.3rem 0;
+        color: var(--mute);
+        max-width: none;
+      }
+
+      @media (max-width: 860px) {
+        .grid-3,
+        .offer-grid {
+          grid-template-columns: 1fr;
+        }
+        .wire,
+        .grid-2,
+        .work-grid {
+          grid-template-columns: 1fr;
+        }
+        .two-col-list {
+          columns: 1;
+        }
+      }
+
+      @media (max-width: 640px) {
+        body {
+          font-size: 1rem;
+        }
+        header.masthead {
+          padding-top: 3rem;
+        }
+        .copy-row {
+          grid-template-columns: 1fr;
+          gap: 0.25rem;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+          color: #111;
+          font-size: 10.5pt;
+        }
+        .kicker,
+        .section-label,
+        .tag,
+        .work-card .work-index,
+        .work-card .work-cta,
+        .offer-card .offer-index {
+          color: #444;
+        }
+        h1,
+        h2,
+        h3,
+        p,
+        li,
+        td,
+        th,
+        .copy-row dd,
+        .copy-row dt,
+        .panel h3,
+        .chip,
+        .wire-name,
+        .wire-headline,
+        .offer-card h3,
+        .work-card h3 {
+          color: #111 !important;
+        }
+        .panel,
+        .copy-row,
+        .table-wrap,
+        .offer-card,
+        .work-card,
+        .wire-card,
+        .decision,
+        .steps li,
+        .chip {
+          background: #fff !important;
+          border-color: #bbb !important;
+        }
+        .chip--ok,
+        .tag--locked,
+        .tag--new {
+          border-color: #2f6f3e !important;
+          color: #1f5a2f !important;
+        }
+        .callout,
+        .callout--info {
+          background: #f6f4ee !important;
+          color: #222 !important;
+          border-color: #b58920 !important;
+        }
+        a {
+          color: #111;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <p class="kicker">Pre-edit executive summary · Review gate</p>
+        <h1>Positioning shift: accountable AI systems, WCAG 2.2 &amp; high-stakes web</h1>
+        <p class="dek">
+          Moving joshuadolor.com from a tool-first “senior web engineer who ships with AI” pitch to
+          outcome- and risk-first engineering: accessible, regulated, verified delivery where AI
+          accelerates the build and a human owns the sign-off.
+        </p>
+        <div class="meta-row">
+          <span class="chip"><strong>Repo</strong> portfolio</span>
+          <span class="chip"><strong>HEAD</strong> 37569f4</span>
+          <span class="chip">Working tree <strong>clean</strong></span>
+          <span class="chip">Prepared <strong>19 Dec 2026</strong></span>
+          <span class="chip chip--ok"><strong>No application code edited</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="callout callout--info" role="note">
+        <div>
+          <strong>Review gate.</strong> Nothing in <code>src/</code>, <code>index.html</code>,
+          <code>public/</code>, or <code>scripts/</code> has been changed. This page lists the exact
+          files and copy shifts proposed. On approval, work starts red → green: new assertions in
+          <code>scripts/a11y-check.mjs</code> first, then the implementation, then lint, build,
+          a11y and header checks. Design tokens, spacing rhythm and responsive behavior stay
+          unchanged unless copy needs a slot (noted below).
+        </div>
+      </div>
+
+      <!-- 1. The shift -->
+      <section aria-labelledby="shift-heading">
+        <p class="section-label">01 · Positioning</p>
+        <h2 id="shift-heading">What changes in substance</h2>
+        <div class="grid-3">
+          <div class="panel">
+            <h3>Before — tool-first</h3>
+            <ul class="before">
+              <li><span class="strike">“Senior web engineer. Ships with AI.”</span></li>
+              <li><span class="strike">Cursor · Claude · Claude Code</span> as the hero proof</li>
+              <li><span class="strike">“Need an engineer who actually uses AI?”</span></li>
+              <li>Generic “Download CV / View work” conversion path</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>After — accountability-first</h3>
+            <ul>
+              <li><strong>AI systems integration · WCAG 2.2 compliance · High-stakes web</strong></li>
+              <li>Proof is audits, SEC/IR data, verification gates, and stack</li>
+              <li><strong>Three scoped offers</strong> instead of one open-ended availability ask</li>
+              <li>Risk stays with a named principal: sign-off, reliability, legal exposure</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>What stays true</h3>
+            <ul>
+              <li>Existing palette, type, spacing, motion, responsive layout</li>
+              <li>Factual work history: Userway, Equisolve, HURIDOCS, Vanguard, etc.</li>
+              <li>No invented metrics, benchmarks, client names, or outcomes</li>
+              <li>AI is the accelerator, never the accountable party</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Locked metadata + hero copy -->
+      <section aria-labelledby="copy-heading">
+        <p class="section-label">02 · Copy specification</p>
+        <h2 id="copy-heading">Locked strings <span class="tag tag--locked">Exact</span></h2>
+        <p>
+          These strings are treated verbatim in <code>index.html</code>, <code>src/data/site.js</code>,
+          <code>src/components/Hero/Hero.jsx</code>, <code>src/components/Contact/ContactSection.jsx</code>,
+          <code>src/components/Footer.jsx</code>, and the a11y assertions.
+        </p>
+
+        <dl class="copy-spec">
+          <div class="copy-row">
+            <dt>&lt;title&gt;</dt>
+            <dd><code>Joshua Dolor | AI Systems, Accessibility &amp; Regulated Web Engineering</code></dd>
+          </div>
+          <div class="copy-row">
+            <dt>Eyebrow</dt>
+            <dd><span class="eyebrow">AI systems integration · WCAG 2.2 compliance · High-stakes web</span></dd>
+          </div>
+          <div class="copy-row">
+            <dt>H1</dt>
+            <dd>
+              <span class="h1-preview"
+                >Production AI pipelines and compliant interfaces — built for teams that can't
+                afford outages.</span
+              >
+            </dd>
+          </div>
+          <div class="copy-row">
+            <dt>Subheadline</dt>
+            <dd>
+              <span class="quote"
+                >10+ years engineering regulated investor portals, accessible UIs, and verified
+                extraction workflows. AI accelerates the build; sign-off, reliability, and legal risk
+                stay with me.</span
+              >
+            </dd>
+          </div>
+          <div class="copy-row">
+            <dt>CTAs</dt>
+            <dd>
+              <span class="strip-preview">
+                <span>Book a Technical Audit</span>
+                <span>View Case Studies</span>
+              </span>
+            </dd>
+          </div>
+          <div class="copy-row">
+            <dt>Credibility strip</dt>
+            <dd>
+              <span class="strip-preview">
+                <span>ADA &amp; EAA Accessibility Audits</span>
+                <span>SEC / IR &amp; Regulated Data</span>
+                <span>LLM / OCR Verification Gates</span>
+                <span>Laravel · React · Vue</span>
+              </span>
+            </dd>
+          </div>
+          <div class="copy-row">
+            <dt>Footer closing</dt>
+            <dd>Accountable delivery for regulated products and AI-enabled workflows.</dd>
+          </div>
+          <div class="copy-row">
+            <dt>Footer entity</dt>
+            <dd>Principal, DLR Web Solutions LLC · Remote (US / EU time zones)</dd>
+          </div>
+        </dl>
+
+        <div class="callout" role="note">
+          <div>
+            <strong>Brand placement.</strong> The H1 changes from the giant name “Joshua Dolor” to
+            the exact headline above. The name moves to a small wordmark/kicker line at the top of the
+            hero (with “Principal, DLR Web Solutions LLC” as supporting metadata), preserving
+            identity without competing with the value proposition.
+          </div>
+        </div>
+
+        <h3>Derived metadata <span class="tag tag--proposed">Proposed</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Surface</th>
+                <th scope="col">Before</th>
+                <th scope="col">Proposed after</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Meta description</td>
+                <td>
+                  “Joshua Dolor — senior web engineer who ships with AI. Daily Cursor, Claude, and
+                  Claude Code. Accessible products with Laravel, React, Vue. Principal, DLR Web
+                  Solutions LLC.”
+                </td>
+                <td>
+                  “Joshua Dolor — Senior Web &amp; AI Systems Engineer. WCAG 2.2 &amp; EAA
+                  accessibility remediation, applied AI/OCR guardrails, and regulated web platforms.
+                  Principal, DLR Web Solutions LLC.”
+                </td>
+              </tr>
+              <tr>
+                <td>OG / Twitter title</td>
+                <td>“Joshua Dolor | Ships with AI”</td>
+                <td>“Joshua Dolor | AI Systems, Accessibility &amp; Regulated Web Engineering”</td>
+              </tr>
+              <tr>
+                <td>OG / Twitter description</td>
+                <td>Tool-name-led (“uses Cursor, Claude, and Claude Code every day…”)</td>
+                <td>Mirror the meta description above</td>
+              </tr>
+              <tr>
+                <td>OG / Twitter image alt</td>
+                <td>“Joshua Dolor — senior web engineer who ships with AI”</td>
+                <td>
+                  “Joshua Dolor — Senior Web &amp; AI Systems Engineer specializing in accessibility
+                  and regulated web platforms”
+                </td>
+              </tr>
+              <tr>
+                <td>OG image artwork</td>
+                <td><code>public/og-image.png</code> (may contain baked-in old tagline)</td>
+                <td>
+                  Metadata updated now; artwork flagged for a separate design pass if it carries the
+                  old copy <span class="tag tag--warn">Check</span>
+                </td>
+              </tr>
+              <tr>
+                <td><code>llms.txt</code> summary + citation</td>
+                <td>“Senior web engineer who ships with AI… Cursor, Claude, Claude Code daily…”</td>
+                <td>
+                  Lead with “Senior Web &amp; AI Systems Engineer” and the three accountable service
+                  areas; tool names kept only as workflow context
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Hero structure -->
+      <section aria-labelledby="hero-heading">
+        <p class="section-label">03 · Hero</p>
+        <h2 id="hero-heading">Hero structure before → after</h2>
+        <p>
+          Same section shell, display treatment, and motion phases (GSAP name/settle, reduced-motion
+          fallback). Structure changes only where the copy requires new slots.
+        </p>
+        <div class="wire">
+          <div class="wire-card">
+            <p class="wire-label">Current hero</p>
+            <p class="wire-name">Joshua Dolor</p>
+            <p class="wire-kicker">Senior web engineer <span>· Ships with AI</span></p>
+            <p class="wire-pill">Faster elsewhere, further with AI — and I still own the craft.</p>
+            <div class="wire-buttons">
+              <span class="wire-btn wire-btn--primary">Download CV</span>
+              <span class="wire-btn wire-btn--ghost">View work</span>
+            </div>
+            <p class="wire-tools">Cursor · Claude · Claude Code<br />Laravel · React · Vue</p>
+          </div>
+          <div class="wire-card">
+            <p class="wire-label">Proposed hero</p>
+            <p class="wire-kicker" style="letter-spacing: 0.13em; color: #c9ced8">
+              Joshua Dolor <span style="color: #7a8499">· Principal, DLR Web Solutions LLC</span>
+            </p>
+            <p class="wire-kicker">AI systems integration · WCAG 2.2 compliance · High-stakes web</p>
+            <p class="wire-headline">
+              Production AI pipelines and compliant interfaces — built for teams that can't afford
+              outages.
+            </p>
+            <p class="wire-sub">
+              10+ years engineering regulated investor portals, accessible UIs, and verified
+              extraction workflows. AI accelerates the build; sign-off, reliability, and legal risk
+              stay with me.
+            </p>
+            <div class="wire-buttons">
+              <span class="wire-btn wire-btn--primary">Book a Technical Audit</span>
+              <span class="wire-btn wire-btn--ghost">View Case Studies</span>
+            </div>
+            <div class="strip-preview">
+              <span>ADA &amp; EAA Accessibility Audits</span>
+              <span>SEC / IR &amp; Regulated Data</span>
+              <span>LLM / OCR Verification Gates</span>
+              <span>Laravel · React · Vue</span>
+            </div>
+          </div>
+        </div>
+        <ul class="plain">
+          <li>
+            <strong>CTA targets:</strong> “Book a Technical Audit” → <code>#contact</code> (primary,
+            styled “action” blue); “View Case Studies” → <code>#projects</code> (secondary).
+            <span class="tag tag--proposed">Proposed</span>
+          </li>
+          <li>
+            <strong>CV download:</strong> leaves the hero to keep the CTA pair focused. Proposed
+            quiet “Download CV (PDF)” link in the Contact section meta so
+            <code>public/JoshuaDolor.pdf</code> stays reachable. <span class="tag tag--proposed">Proposed</span>
+          </li>
+          <li>
+            <strong>Raw AI tool-name row removed</strong> from the hero and replaced by the
+            four-item credibility strip (wraps on mobile, no new tokens).
+          </li>
+          <li>
+            <strong>Test impact:</strong> the hero contrast check currently targets
+            <code>#hero a[download]</code> (“Download CV”). It will be retargeted to the new primary
+            CTA and keep the same ≥ 4.5:1 default/hover assertions.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. Offer matrix -->
+      <section aria-labelledby="offer-heading">
+        <p class="section-label">04 · Contact section</p>
+        <h2 id="offer-heading">
+          Replace “Need an engineer who actually uses AI?” with a 3-card offer matrix
+        </h2>
+        <p>
+          The offer matrix replaces the current headline/pitch in
+          <code>src/components/Contact/ContactSection.jsx</code>. Email, phone and social links stay.
+          The right-hand “Working notes” aside stays, with its Focus line updated to match the new
+          positioning.
+        </p>
+
+        <div class="offer-grid">
+          <article class="offer-card">
+            <span class="offer-index">01</span>
+            <h3>WCAG 2.2 &amp; EAA Remediation</h3>
+            <p class="offer-audience">US/EU SaaS, fintech, commerce</p>
+            <p class="offer-scope">
+              Audit, keyboard/ARIA fixes, release sign-off (fixed scope or monthly).
+            </p>
+          </article>
+          <article class="offer-card">
+            <span class="offer-index">02</span>
+            <h3>Applied AI &amp; OCR Guardrails</h3>
+            <p class="offer-audience">Ops, eKYC, document-heavy teams</p>
+            <p class="offer-scope">
+              Fine-tuned extraction, schema validation, confidence routing, fallback queues.
+            </p>
+          </article>
+          <article class="offer-card">
+            <span class="offer-index">03</span>
+            <h3>Legacy Modernization Retainer</h3>
+            <p class="offer-audience">PHP/Laravel, jQuery, CMS-bound orgs</p>
+            <p class="offer-scope">
+              Safe refactors, IR/portal stability, fractional senior ownership.
+            </p>
+          </article>
+        </div>
+
+        <h3>Supporting copy <span class="tag tag--proposed">Proposed</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Slot</th>
+                <th scope="col">Current</th>
+                <th scope="col">Proposed after</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Eyebrow</td>
+                <td>Available for work</td>
+                <td>Engagements</td>
+              </tr>
+              <tr>
+                <td>Section H2</td>
+                <td>Need an engineer who actually uses AI?</td>
+                <td>Choose the engagement that matches the risk.</td>
+              </tr>
+              <tr>
+                <td>Intro paragraph</td>
+                <td>
+                  “Senior delivery with Cursor and Claude in the loop. Accessible products. Clear
+                  ownership.”
+                </td>
+                <td>
+                  “Scoped work with a named owner. Every engagement ends with evidence you can hand
+                  to engineering, legal, or an auditor.”
+                </td>
+              </tr>
+              <tr>
+                <td>Aside quote pill</td>
+                <td>“Let’s ship something people can actually use — and feel.”</td>
+                <td>“Move fast where it's safe. Put a signature on what ships.”</td>
+              </tr>
+              <tr>
+                <td>Aside “Focus” value</td>
+                <td>AI-assisted product UI</td>
+                <td>Applied AI · Accessibility · Regulated web</td>
+              </tr>
+              <tr>
+                <td>Aside “Based” value</td>
+                <td>Remote · EU-friendly</td>
+                <td>Remote · US / EU time zones</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="wire-note">
+          New component: <code>src/components/OfferMatrix/OfferMatrix.jsx</code> fed by
+          <code>src/data/offers.js</code> (title, audience, scope). Cards are static
+          <code>&lt;article&gt;</code> elements — no fake click targets. Contact actions stay below
+          as real links. NavCta “Get in touch” remains a mailto link.
+        </p>
+      </section>
+
+      <!-- 5. Featured work -->
+      <section aria-labelledby="work-heading">
+        <p class="section-label">05 · Featured work</p>
+        <h2 id="work-heading">Case studies &amp; status labels</h2>
+        <p>
+          <code>ProjectsSection</code> currently renders the first six non-outdated entries in
+          <code>projects.js</code> as full-viewport external-link chapters (“Open project”, new tab).
+          Two new entries need honest, non-link or internal-link treatments, so the chapter wrapper
+          becomes conditional: external link → new-tab CTA; internal anchor →
+          “Discuss an audit”; no link → status label.
+        </p>
+
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-card-top">
+              <span class="work-index">01 / 04</span>
+              <span class="tag tag--locked">Kept</span>
+            </div>
+            <h3>TopBuild</h3>
+            <p>
+              Investor relations website for TopBuild Corp — corporate info, financials, SEC
+              filings, and stock data. Existing copy unchanged.
+            </p>
+            <p class="skills">Insite · jQuery · SASS · Bootstrap · PHP</p>
+            <p class="work-cta">Open project ↗ (external, new tab)</p>
+          </article>
+          <article class="work-card">
+            <div class="work-card-top">
+              <span class="work-index">02 / 04</span>
+              <span class="tag tag--warn">In development</span>
+            </div>
+            <h3>Aperture (eKYC &amp; OCR Pipeline)</h3>
+            <p>
+              In-development eKYC workflow focused on document extraction and checks: OCR/fine-tuned
+              extraction, schema validation, confidence routing, and human fallback queues.
+              Extraction and verification orchestration only — not a standalone government-ID
+              validity service. No client claims, volumes, or accuracy metrics.
+            </p>
+            <p class="skills">OCR · LLM extraction · Schema validation · Routing</p>
+            <p class="work-cta">In development — no external link</p>
+          </article>
+          <article class="work-card">
+            <div class="work-card-top">
+              <span class="work-index">03 / 04</span>
+              <span class="tag tag--new">New</span>
+            </div>
+            <h3>Accessibility &amp; Release Gates</h3>
+            <p>
+              Audit-to-sign-off practice grounded in WCAG work at Userway: WCAG 2.2 / EAA reviews,
+              keyboard and assistive-tech testing, semantic and ARIA remediation, and release gates
+              that stop regressions before deploy. No invented client results or scores.
+            </p>
+            <p class="skills">WCAG 2.2 · EAA · ARIA · axe-core · Playwright · React · Vue</p>
+            <p class="work-cta">Discuss an audit → internal anchor to #contact</p>
+          </article>
+          <article class="work-card">
+            <div class="work-card-top">
+              <span class="work-index">04 / 04</span>
+              <span class="tag tag--locked">Kept</span>
+            </div>
+            <h3>QRestoo</h3>
+            <p>
+              Product engagement for SMBs: business catalog, QR codes, and online bookings.
+              Existing copy unchanged.
+            </p>
+            <p class="skills">Laravel · Docker · VueJS · Tailwind · MySQL · Twilio</p>
+            <p class="work-cta">Open project ↗ (external, new tab)</p>
+          </article>
+        </div>
+
+        <div class="callout" role="note">
+          <div>
+            <strong>Order and count.</strong> Proposed order: TopBuild → Aperture → Accessibility
+            &amp; Release Gates → QRestoo (regulation → AI guardrails → accessibility → product).
+            This reduces featured chapters from 6 to 4, so the right-rail dot test changes from
+            “6 dots” to “4 dots”. Travel + Leisure and Liberty Live remain in the Experience rail
+            via the Equisolve entry (which already names TopBuild and Liberty Live Holdings), and
+            can stay in <code>projects.js</code> as non-featured entries, with matching ItemList
+            updates in <code>index.html</code>.
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Footer + JSON-LD -->
+      <section aria-labelledby="schema-heading">
+        <p class="section-label">06 · Footer &amp; structured data</p>
+        <h2 id="schema-heading">Footer and JSON-LD Person</h2>
+
+        <h3>Footer <span class="tag tag--locked">Exact</span></h3>
+        <div class="copy-spec">
+          <div class="copy-row">
+            <dt>Closing line</dt>
+            <dd>Accountable delivery for regulated products and AI-enabled workflows.</dd>
+          </div>
+          <div class="copy-row">
+            <dt>Entity line</dt>
+            <dd>Principal, DLR Web Solutions LLC · Remote (US / EU time zones)</dd>
+          </div>
+        </div>
+        <p style="margin-top: 0.9rem">
+          <code>Footer.jsx</code> gains a <code>closingLine</code> prop rendered above the existing
+          copyright / Privacy / Consent settings / DLR business line. The DLR link keeps its
+          external-link affordance and opens in a new tab.
+        </p>
+
+        <h3>JSON-LD <span class="tag tag--locked">Required fields</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Before</th>
+                <th scope="col">After</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Person.jobTitle</code></td>
+                <td>“Senior Web Engineer”</td>
+                <td><code>Senior Web &amp; AI Systems Engineer</code></td>
+              </tr>
+              <tr>
+                <td><code>Person.knowsAbout</code></td>
+                <td>Web development, Accessibility, WCAG, React, Vue.js, Laravel, JavaScript, TypeScript, Cursor, Claude, Claude Code, AI-assisted development</td>
+                <td>
+                  WCAG 2.2, EAA compliance, Applied AI / OCR verification, React, Vue.js, Laravel,
+                  plus retained existing technical topics (JavaScript, TypeScript, accessibility)
+                </td>
+              </tr>
+              <tr>
+                <td>Company link</td>
+                <td><code>worksFor</code> → Organization (#organization)</td>
+                <td>
+                  <code>affiliation</code> → DLR Web Solutions LLC Organization node
+                  (<code>#organization</code>, name “DLR Web Solutions LLC”)
+                </td>
+              </tr>
+              <tr>
+                <td><code>Person.description</code></td>
+                <td>“Senior web engineer who ships with AI. Daily Cursor, Claude, and Claude Code…”</td>
+                <td>
+                  “Senior Web &amp; AI Systems Engineer with 10+ years building regulated investor
+                  portals, accessible interfaces, and verified extraction workflows…”
+                </td>
+              </tr>
+              <tr>
+                <td>WebSite / ProfilePage / portfolio node</td>
+                <td>“Ships with AI” names and descriptions</td>
+                <td>Match new title and positioning; keep existing IDs and URLs</td>
+              </tr>
+              <tr>
+                <td>ItemList</td>
+                <td>Six IR/project entries led by TopBuild, QRestoo</td>
+                <td>
+                  Featured entries match the 4 proposed chapters (Aperture explicitly described as
+                  in development; Accessibility &amp; Release Gates as an audit/remediation
+                  practice)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. Files to change -->
+      <section aria-labelledby="files-heading">
+        <p class="section-label">07 · Change surface</p>
+        <h2 id="files-heading">Files to change</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">File</th>
+                <th scope="col">Change</th>
+                <th scope="col">Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>src/data/site.js</code></td>
+                <td>
+                  Replace <code>heroCopy</code> with new brand line, eyebrow, headline,
+                  subheadline, two CTA objects (labels + targets), and credibility strip array.
+                  Update <code>dlrFooterLine</code> to the exact entity line; add
+                  <code>footerClosingLine</code>. Keep <code>dlrHref</code>.
+                </td>
+                <td><span class="tag">Copy / data</span></td>
+              </tr>
+              <tr>
+                <td><code>src/components/Hero/Hero.jsx</code></td>
+                <td>
+                  Move “Joshua Dolor” to small wordmark/kicker; render exact eyebrow, H1,
+                  subheadline, primary “Book a Technical Audit” (→ #contact, smooth scroll),
+                  secondary “View Case Studies” (→ #projects); replace raw tool-name row with
+                  four-item credibility strip. Preserve GSAP phases, reduced-motion path, min-height,
+                  max-width and CTA hit height.
+                </td>
+                <td><span class="tag">Component / copy</span></td>
+              </tr>
+              <tr>
+                <td><code>src/data/offers.js</code> <span class="tag tag--new">New</span></td>
+                <td>
+                  Three offer objects: title, audience, scope, using the exact locked copy for the
+                  offer matrix.
+                </td>
+                <td><span class="tag tag--new">New data</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <code>src/components/OfferMatrix/OfferMatrix.jsx</code>
+                  <span class="tag tag--new">New</span>
+                </td>
+                <td>
+                  Accessible three-card responsive grid (article + headings) matching existing
+                  surface/border/typography tokens. No interactive card surfaces.
+                </td>
+                <td><span class="tag tag--new">New component</span></td>
+              </tr>
+              <tr>
+                <td><code>src/components/Contact/ContactSection.jsx</code></td>
+                <td>
+                  Replace “Available for work” / “Need an engineer who actually uses AI?” and intro
+                  copy with the offer matrix and approved supporting copy; update aside Focus and
+                  Based values; keep contact email/phone/socials; add quiet CV PDF link. Preserve
+                  scroll animation and reduced-motion behavior.
+                </td>
+                <td><span class="tag">Component / copy</span></td>
+              </tr>
+              <tr>
+                <td><code>src/components/Footer.jsx</code> + <code>src/App.jsx</code></td>
+                <td>
+                  Add <code>closingLine</code> prop/rendering; pass closing + updated entity line
+                  from <code>site.js</code>. Preserve Privacy, Consent settings, DLR external-link
+                  semantics and layout.
+                </td>
+                <td><span class="tag">Component / copy</span></td>
+              </tr>
+              <tr>
+                <td><code>src/components/Project/projects.js</code></td>
+                <td>
+                  Reorder/feature TopBuild, QRestoo, and new entries Aperture (eKYC &amp; OCR
+                  Pipeline, in development, no link) and Accessibility &amp; Release Gates (internal
+                  #contact link); add optional <code>status</code>, <code>ctaLabel</code>,
+                  <code>featured</code> fields. Keep non-featured IR projects in data.
+                </td>
+                <td><span class="tag">Data</span></td>
+              </tr>
+              <tr>
+                <td><code>src/components/Project/ProjectsSection.jsx</code></td>
+                <td>
+                  Conditional chapter wrapper: external link (new tab), internal anchor (smooth
+                  scroll), or non-link <code>article</code>/<code>div</code> with status label.
+                  Conditional CTA text (“Open project”, “Discuss an audit”, “In development”) and
+                  conditional thumbnail slot. Update featured filter/slice to explicit
+                  <code>featured</code> flag (4 items) and adjust chapter tint cycling accordingly.
+                </td>
+                <td><span class="tag">Component / structure</span></td>
+              </tr>
+              <tr>
+                <td><code>index.html</code></td>
+                <td>
+                  Exact <code>&lt;title&gt;</code>; meta/OG/Twitter title, description, image alt;
+                  Person <code>jobTitle</code>, <code>knowsAbout</code>,
+                  <code>affiliation</code>, description; WebSite/ProfilePage/portfolio descriptions;
+                  ItemList updated to the featured cases. JSON-LD syntax preserved.
+                </td>
+                <td><span class="tag">Metadata</span></td>
+              </tr>
+              <tr>
+                <td><code>public/llms.txt</code></td>
+                <td>
+                  New positioning line, summary, services, preferred citation; keep credentials,
+                  contact channels and education unchanged.
+                </td>
+                <td><span class="tag">Copy / metadata</span></td>
+              </tr>
+              <tr>
+                <td><code>scripts/a11y-check.mjs</code></td>
+                <td>
+                  Add failing assertions first (see test plan); retarget hero CTA contrast from
+                  <code>#hero a[download]</code> to the new primary CTA; adjust dot count to the
+                  agreed featured count; add no-JS static-copy needles for the new offer, footer
+                  and featured-case copy.
+                </td>
+                <td><span class="tag">Test</span></td>
+              </tr>
+              <tr>
+                <td><code>src/components/Experience/ExperienceSection.jsx</code> <span class="tag tag--proposed">Optional</span></td>
+                <td>
+                  Aside copy: replace tool-first sentence with “10+ years across regulated investor
+                  portals, accessibility audits, and product delivery — AI accelerates the build,
+                  not the sign-off.”
+                </td>
+                <td><span class="tag">Copy polish</span></td>
+              </tr>
+              <tr>
+                <td><code>src/data/skillCategories.jsx</code> <span class="tag tag--proposed">Optional</span></td>
+                <td>
+                  Retitle “AI workflow” → “Applied AI” and description → “Extraction, verification,
+                  and human-in-the-loop guardrails.” Keep existing icons/tool labels.
+                </td>
+                <td><span class="tag">Copy polish</span></td>
+              </tr>
+              <tr>
+                <td><code>docs/positioning-review.html</code> <span class="tag tag--new">This page</span></td>
+                <td>Review artifact only; not referenced by the app build or shipped to dist.</td>
+                <td><span class="tag">Review doc</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Not changing</h3>
+        <ul class="plain two-col-list">
+          <li><code>tailwind.config.js</code>, <code>src/index.css</code>, fonts, tokens</li>
+          <li>Design-system spacing, radii, color variables</li>
+          <li>Hero WebGL scene / <code>PersistentScene</code> / reduced-motion gate</li>
+          <li>Cookie consent, GA4 gating, privacy page</li>
+          <li>Navigation items and section order (Hero → Projects → Experience → Skills → Contact)</li>
+          <li>Deploy workflows, headers config, Hostinger setup</li>
+          <li>Experience job history facts; CV PDF contents</li>
+          <li>Certifications data and credential links</li>
+        </ul>
+      </section>
+
+      <!-- 8. Verification -->
+      <section aria-labelledby="test-heading">
+        <p class="section-label">08 · Verification</p>
+        <h2 id="test-heading">Red → green plan</h2>
+        <ol class="steps">
+          <li>
+            <strong>Red:</strong> add assertions to <code>scripts/a11y-check.mjs</code> for the
+            exact <code>&lt;title&gt;</code>, hero eyebrow/H1/subheadline/CTA labels and credibility
+            strip, the three offer card titles/audiences/scopes, footer closing and entity lines,
+            JSON-LD Person jobTitle/knowsAbout/affiliation, and featured Aperture + Accessibility
+            &amp; Release Gates static copy. Update the hero CTA contrast target and dot count.
+            Run <code>npm run test:a11y</code> against the current build — expect failures.
+          </li>
+          <li>
+            <strong>Green:</strong> implement data/copy, <code>Hero</code>,
+            <code>OfferMatrix</code>, <code>ContactSection</code>, <code>ProjectsSection</code>,
+            <code>Footer</code>/<code>App</code>, <code>index.html</code>,
+            <code>llms.txt</code>.
+          </li>
+          <li>
+            <strong>Verify:</strong> <code>npm run lint</code> (ESLint, max-warnings 0) →
+            <code>npm run build</code> (Vite client + SSR + prerender) →
+            <code>npm run test:a11y</code> (Playwright/axe, contrast, dots, consent, fonts, reduced
+            motion, no-JS copy) → <code>npm run test:headers</code> (confirm no header regressions).
+            No <code>typecheck</code> script exists (plain JS/JSX); this is reported explicitly.
+          </li>
+          <li>
+            <strong>Deliver:</strong> concise diff summary, new/updated components, command
+            results, and plain-Node baseline (no deploy).
+          </li>
+        </ol>
+      </section>
+
+      <!-- 9. Decisions -->
+      <section aria-labelledby="decisions-heading">
+        <p class="section-label">09 · Review decisions</p>
+        <h2 id="decisions-heading">Open points for your sign-off</h2>
+        <div class="decision-list">
+          <div class="decision">
+            <span class="num">1</span>
+            <div>
+              <h3>Aperture is still in the works — how should it appear?</h3>
+              <p>
+                It is not shipped and has no public URL. The position shift requested it in Featured
+                Work. Recommended: include it as chapter 02 with an explicit “In development” status,
+                no external link, no client/volume/accuracy claims, and copy scoped to extraction +
+                checks (not standalone government-ID validity).
+              </p>
+              <p class="rec">
+                Recommended: include labelled “In development”. Alternative: defer Aperture until
+                shipped and keep the Applied AI &amp; OCR Guardrails offer card as the only mention
+                (featured set becomes 3 chapters).
+              </p>
+            </div>
+          </div>
+          <div class="decision">
+            <span class="num">2</span>
+            <div>
+              <h3>Featured work count: 4 focused cases vs 6</h3>
+              <p>
+                Proposed: TopBuild → Aperture → Accessibility &amp; Release Gates → QRestoo (4
+                chapters, 4 dots; Travel + Leisure / Liberty Live stay in Experience and data).
+                Alternative: keep 6 by retaining Travel + Leisure and Liberty Live as chapters 5–6.
+              </p>
+              <p class="rec">Recommended: 4 focused cases, with dot-count assertion updated.</p>
+            </div>
+          </div>
+          <div class="decision">
+            <span class="num">3</span>
+            <div>
+              <h3>Where does “Download CV” live now?</h3>
+              <p>
+                The locked hero CTAs are “Book a Technical Audit” / “View Case Studies”. Proposed:
+                drop the download button from the hero and add a quiet “Download CV (PDF)” link in
+                the Contact section so <code>public/JoshuaDolor.pdf</code> stays reachable.
+              </p>
+              <p class="rec">Recommended: quiet link in Contact. Alternative: remove CV link entirely.</p>
+            </div>
+          </div>
+          <div class="decision">
+            <span class="num">4</span>
+            <div>
+              <h3>Proposed supporting copy</h3>
+              <p>
+                Locked strings stay verbatim. The following are proposed and need a yes/edit:
+                Contact eyebrow “Engagements”; Contact H2 “Choose the engagement that matches the
+                risk.”; intro paragraph; aside quote pill; Focus/Based values; meta/OG descriptions;
+                optional Experience aside and “Applied AI” skill category tweaks.
+              </p>
+              <p class="rec">Recommended: approve as written or reply with replacements.</p>
+            </div>
+          </div>
+          <div class="decision">
+            <span class="num">5</span>
+            <div>
+              <h3>OG image artwork</h3>
+              <p>
+                <code>public/og-image.png</code> may contain the old tagline as baked-in artwork.
+                Metadata and alt text will be updated this round; regenerating the PNG is a separate
+                visual asset task if needed.
+              </p>
+              <p class="rec">Recommended: update metadata now; flag PNG for follow-up.</p>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top: 1.5rem">
+          <strong>Unchanged open items from the earlier CV audit</strong> (separate from this round,
+          not blocking): UserWay title discrepancy, Vanguard Wireless title discrepancy, email
+          address choice, ALC internship missing from the shipped CV PDF, languages not listed on
+          site, “Built MyBill” vs “Contributed to MyBill” wording, and “Google AI Essentials” vs
+          “V1” label.
+        </p>
+      </section>
+    </main>
+
+    <footer class="review-footer">
+      <div class="wrap">
+        <p>
+          Pre-edit executive summary for joshuadolor.com — prepared 19 Dec 2026 against
+          <code>master</code> @ <code>37569f4</code>.
+        </p>
+        <p>
+          This artifact is not shipped to production. Approval here unlocks red → green
+          implementation; no deploy actions are included.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
