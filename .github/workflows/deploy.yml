@@ -4,8 +4,6 @@ on:
   push:
     branches: [master]
     paths-ignore:
-      - ".github/workflows/deploy.yml"
-      - ".github/scripts/deploy-hostinger.sh"
       - "**.md"
   workflow_dispatch:
 
