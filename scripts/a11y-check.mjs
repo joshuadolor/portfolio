@@ -16,7 +16,7 @@
  *      - exact <title>, hero eyebrow/H1/subheadline/CTAs/credibility strip
  *      - 3-card offer matrix in the contact section
  *      - 6 focused featured-work chapters including Aperture (in development),
- *        WhoIsHireable (live early access), Solar Loadout and Victor Vanguard International
+ *        Who Is Hireable? (live early access), Solar Loadout and Victor Vanguard International
  *      - footer closing + entity lines
  *      - JSON-LD Person jobTitle/knowsAbout/affiliation + ItemList
  *
@@ -278,7 +278,7 @@ async function run() {
     const listNames = listItems.map((i) => i.name);
     const listItem = (re) => listItems.find((i) => re.test(i.name || ""));
     const aperture = listItem(/^Aperture \(eKYC & OCR Pipeline\)$/);
-    const hireable = listItem(/^WhoIsHireable\.com \(Multi-tenant ATS\)$/);
+    const hireable = listItem(/^Who Is Hireable\?$/);
     const solar = listItem(/^Solar Loadout$/);
     const vvi = listItem(/^Victor Vanguard International$/);
     check(
@@ -351,7 +351,7 @@ async function run() {
       chapters.length === 6 &&
       /Liberty Live Holdings/.test(chapterText[0]) &&
       /Aperture \(eKYC & OCR Pipeline\)/.test(chapterText[1]) &&
-      /WhoIsHireable\.com \(Multi-tenant ATS\)/.test(chapterText[2]) &&
+      /Who Is Hireable\?/.test(chapterText[2] || "") &&
       /Solar Loadout/.test(chapterText[3]) &&
       /Victor Vanguard International/.test(chapterText[4]) &&
       /QRestoo/.test(chapterText[5]);
@@ -406,7 +406,7 @@ async function run() {
       chapters[1]?.href ? `href=${chapters[1].href}` : "no href"
     );
     check(
-      "WhoIsHireable.com live early access, Aperture tenant, verified stack",
+      "Who Is Hireable? live early access, Aperture tenant, verified stack",
       hireableOk,
       chapters[2]?.href || "no href"
     );
@@ -443,6 +443,33 @@ async function run() {
       "Chapter titles fit their column at 1440 px and 390 px",
       desktopOverflow.length === 0 && mobileOverflow.length === 0,
       [...desktopOverflow, ...mobileOverflow].map((t) => `${t.title} (${t.scrollWidth}>${t.clientWidth})`).join("; ")
+    );
+
+    // Chapter 03 uses the product's own short name "Who Is Hireable?" so it fits
+    // the copy column and cannot collide with the media plane beside it.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.waitForTimeout(150);
+    const hireableTitle = await page.evaluate(() => {
+      const chapters = [...document.querySelectorAll("#projects [data-work-chapter]")];
+      const title = chapters[2]?.querySelector("[data-work-title]");
+      if (!title) return null;
+      const titleRect = title.getBoundingClientRect();
+      const media = chapters[2]?.querySelector("[data-work-media]")?.getBoundingClientRect();
+      return {
+        text: title.innerText.trim(),
+        overflow: title.scrollWidth > title.clientWidth + 1,
+        titleRight: Math.round(titleRect.right),
+        mediaLeft: media ? Math.round(media.left) : null,
+      };
+    });
+    await page.setViewportSize({ width: 1280, height: 720 });
+    check(
+      "Chapter 03 is Who Is Hireable? and clears the media plane at 1440 px",
+      !!hireableTitle &&
+        hireableTitle.text === "Who Is Hireable?" &&
+        !hireableTitle.overflow &&
+        (hireableTitle.mediaLeft === null || hireableTitle.titleRight <= hireableTitle.mediaLeft),
+      JSON.stringify(hireableTitle)
     );
 
     // ---- 3. Right-rail dot hitboxes ---------------------------------
@@ -543,7 +570,7 @@ async function run() {
       "QRestoo",
       "TopBuild",
       "Aperture (eKYC & OCR Pipeline)",
-      "WhoIsHireable.com (Multi-tenant ATS)",
+      "Who Is Hireable?",
       "Solar Loadout",
       "Victor Vanguard International",
       "Live · Early access",
